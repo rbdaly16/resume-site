@@ -25,11 +25,12 @@ const coarsePointer = () => window.matchMedia?.("(pointer: coarse)").matches ?? 
 /** The museum's guide: Robot Bobby, the owner in robot form, telling his own story in the first person. */
 const GUIDE = { id: "docent", name: "Guide" };
 const MUTE_KEY = "museum-guide-muted";
+/** He starts muted; once a visitor unmutes him (M), that choice is remembered. */
 const readMuted = () => {
   try {
-    return localStorage.getItem(MUTE_KEY) === "1";
+    return localStorage.getItem(MUTE_KEY) !== "0";
   } catch {
-    return false;
+    return true;
   }
 };
 const IDLE_LINE = "Have a look around! Walk up to any exhibit and I'll tell you about it.";
