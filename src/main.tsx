@@ -4,7 +4,13 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Directory } from "./app/Directory";
 import { ProfilePage } from "./app/ProfilePage";
 import { NotFound } from "./app/NotFound";
+import { reloadForNewBuild } from "./app/staleBuild";
 import "./styles/base.css";
+
+// A view's file failed to load because a newer build replaced it: reload once to pick it up.
+window.addEventListener("vite:preloadError", (e) => {
+  if (reloadForNewBuild()) e.preventDefault();
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -147,3 +147,12 @@ describe("world tour", () => {
     expect(view.zoom).toBeGreaterThan(1);
   });
 });
+
+import { isStaleBuildError } from "../src/app/staleBuild";
+describe("stale build detection", () => {
+  it("spots a missing lazily loaded file, and nothing else", () => {
+    expect(isStaleBuildError(new TypeError("Failed to fetch dynamically imported module: https://x/assets/PdfView-p4go_G9r.js"))).toBe(true);
+    expect(isStaleBuildError(new TypeError("Importing a module script failed."))).toBe(true);
+    expect(isStaleBuildError(new Error("Cannot read properties of undefined"))).toBe(false);
+  });
+});
