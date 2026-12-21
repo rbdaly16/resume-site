@@ -1,0 +1,61 @@
+.timeline-view { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.timeline-intro h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); }
+.timeline-intro p { margin: 0.25rem 0 0; }
+.timeline-legend { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; color: var(--muted); }
+
+.timeline { list-style: none; margin: 2rem 0; padding: 0; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 4.6rem; top: 0.5rem; bottom: 0.5rem; width: 2px;
+  background: linear-gradient(var(--border), var(--accent), var(--border));
+}
+
+.timeline-item { position: relative; display: flex; align-items: center; gap: 1rem; padding: 0.55rem 0; }
+.timeline-year { width: 3rem; flex: none; text-align: right; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.timeline-marker {
+  display: flex; align-items: center; gap: 0.9rem; background: none; border: 0; padding: 0;
+  cursor: pointer; text-align: left; border-radius: 999px;
+}
+.timeline-emoji {
+  position: relative; z-index: 1; display: grid; place-items: center; flex: none;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; font-size: 1.2rem;
+  background: var(--surface); border: 2px solid var(--kind);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.timeline-label { display: flex; flex-direction: column; line-height: 1.3; max-width: 14rem; }
+.timeline-label span { color: var(--muted); font-size: 0.9rem; }
+.timeline-marker:hover .timeline-emoji,
+.timeline-marker:focus-visible .timeline-emoji,
+.timeline-item.selected .timeline-emoji {
+  transform: scale(1.18); box-shadow: 0 0 0 6px color-mix(in srgb, var(--kind) 25%, transparent);
+}
+.timeline-item.selected .timeline-label strong { color: var(--kind); }
+.timeline-marker:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Hover highlight card */
+.timeline-hover {
+  position: absolute; left: 24rem; top: 50%; z-index: 5; width: min(340px, calc(100% - 24rem));
+  display: flex; flex-direction: column; gap: 0.15rem;
+  background: var(--surface-2); border: 1px solid var(--kind); border-radius: var(--radius);
+  padding: 0.8rem 1rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0; transform: translate(-6px, -50%); pointer-events: none; transition: opacity 0.15s, transform 0.15s;
+  font-size: 0.9rem;
+}
+.timeline-hover p { margin: 0.4rem 0 0; }
+.timeline-hover-kind { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--kind); }
+.timeline-hover-cta { margin-top: 0.4rem; font-size: 0.8rem; color: var(--accent); }
+.timeline-marker:hover + .timeline-hover,
+.timeline-marker:focus-visible + .timeline-hover { opacity: 1; transform: translate(0, -50%); }
+
+.timeline-panel { scroll-margin-top: calc(var(--header-h) + 16px); }
+.timeline-panel .card { animation: rise 0.25s ease-out; }
+.timeline-panel-empty { text-align: center; border: 1px dashed var(--border); border-radius: var(--radius); padding: 2rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (hover: none) { .timeline-hover { display: none; } }
+@media (max-width: 600px) {
+  .timeline::before { left: 3.85rem; }
+  .timeline-year { width: 2.4rem; }
+}
+/* Narrow screens: no room beside the marker, so stories open on tap instead of a hover card. */
+@media (max-width: 760px) { .timeline-hover { display: none; } }

@@ -1,0 +1,8 @@
+.entry-story { display: grid; gap: 1rem; }
+.entry-story-head { display: flex; gap: 0.9rem; align-items: center; }
+.entry-story-head h2, .entry-story-head h3 { margin: 0; font-size: 1.3rem; line-height: 1.25; }
+.entry-story-head p { margin: 0.1rem 0 0; }
+.entry-story-icon { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid; font-size: 1.35rem; }
+.entry-story-list { display: grid; gap: 0.75rem; }
+.entry-story > p { margin: 0; }
+.entry-story-next { color: var(--muted); border-left: 3px solid var(--accent); padding-left: 0.75rem; }

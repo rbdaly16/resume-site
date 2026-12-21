@@ -1,0 +1,15 @@
+.pdf-view {
+  position: fixed;
+  inset: 0;
+  background: #2a2d33;
+}
+.pdf-frame {
+  position: absolute;
+  inset: 48px 0 0;
+  width: 100%;
+  height: calc(100% - 48px);
+  border: 0;
+  display: block;
+}
+.pdf-fallback { margin: 6rem auto 0; max-width: 32rem; padding: 0 1rem; text-align: center; color: #e8e4da; }
+.pdf-fallback a { color: #8ff6ff; }

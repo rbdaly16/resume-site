@@ -1,0 +1,859 @@
+/* ───────────── Guide picker ───────────── */
+.guide-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 9, 5, 0.7);
+  backdrop-filter: blur(3px);
+  animation: journey-fade 0.25s ease-out;
+}
+.guide-picker-card {
+  width: min(720px, 100%);
+  box-sizing: border-box;
+  padding: 32px 28px 24px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+.guide-picker-card h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+.guide-picker-card > p {
+  margin: 6px 0 22px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+/* The greeting: a speech bubble above the monsters */
+.guide-hello {
+  position: relative;
+  margin: 0 auto 26px;
+  max-width: 34em;
+  padding: 16px 22px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 2px solid var(--leather);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(90, 31, 27, 0.12);
+  animation: guide-hello-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+.guide-hello::after {
+  /* the bubble's tail, pointing down at the monsters */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  background: #fffaf0;
+  border-right: 2px solid var(--leather);
+  border-bottom: 2px solid var(--leather);
+  transform: translateX(-50%) rotate(45deg);
+}
+@keyframes guide-hello-in {
+  from { opacity: 0; transform: scale(0.85); }
+}
+.guide-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.guide-option {
+  animation: guide-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 10px 14px;
+  font: inherit;
+  color: inherit;
+  background: #fffaf0;
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.guide-option:hover,
+.guide-option:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gilt);
+  box-shadow: 0 10px 24px rgba(90, 31, 27, 0.18);
+  outline: none;
+}
+.guide-option:hover .guide,
+.guide-option:focus-visible .guide {
+  animation: guide-bounce 0.45s ease-in-out infinite alternate;
+}
+.guide-option.last {
+  border-color: rgba(90, 31, 27, 0.45);
+}
+.guide-option strong {
+  font-size: 18px;
+}
+.guide-option span {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.guide-cancel {
+  margin-top: 18px;
+  font: 600 14px var(--serif);
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+@keyframes guide-pop {
+  from { opacity: 0; transform: translateY(40px) scale(0.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-option,
+  .guide-hello { animation: none; }
+}
+@keyframes guide-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+@keyframes journey-fade {
+  from { opacity: 0; }
+}
+
+/* ───────────── The journey screen ───────────── */
+.journey {
+  --mini: 184px;
+  --big: min(84vw, 76vh);
+  --edge: 20px;
+  --bar: 76px;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: inherit;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 214, 160, 0.14), transparent 60%),
+    linear-gradient(160deg, #3a2618, #24170f 60%, #1a100a);
+  animation: journey-fade 0.35s ease-out;
+}
+
+.journey-back {
+  position: fixed;
+  top: 16px;
+  left: 18px;
+  z-index: 3;
+  font: 600 14px/1 var(--serif);
+  letter-spacing: 0.04em;
+  color: #f4e6c8;
+  background: rgba(30, 18, 10, 0.55);
+  border: 1px solid rgba(217, 180, 106, 0.55);
+  border-radius: 999px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.journey-back:hover {
+  border-color: var(--gilt);
+  background: rgba(217, 180, 106, 0.18);
+}
+
+/* The book, open across the whole screen */
+.journey-book {
+  position: absolute;
+  top: 66px;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: var(--bar);
+  display: flex;
+  font-size: clamp(14px, 0.55vw + 0.6vh + 3px, 19px);
+  transition: opacity 0.5s, filter 0.5s, transform 0.5s;
+}
+.journey:not(.started) .journey-book {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.journey.walking.started .journey-book {
+  opacity: 0.35;
+  filter: blur(2px);
+  transform: scale(0.985);
+}
+.journey-slot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.journey-page .book-page-inner {
+  padding: 5% 7% 6%;
+}
+.journey-info .journey-head {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.journey-info .book-chapter-org {
+  margin: 0;
+  text-align: left;
+}
+.journey-info .book-chapter-role,
+.journey-info .book-chapter-meta {
+  text-align: left;
+}
+.journey-info .book-chapter-num {
+  margin-bottom: 1em;
+}
+.journey-info .book-chapter-summary {
+  font-style: italic;
+}
+.journey-info .book-bullets {
+  font-size: 1em;
+  line-height: 1.6;
+}
+.journey-links {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 0.9em;
+}
+.journey-links a {
+  color: var(--leather);
+}
+.journey-chapter-link {
+  margin-top: 1.4em;
+  font: 600 0.9em var(--serif);
+  color: var(--leather);
+  background: none;
+  border: 1px solid rgba(90, 31, 27, 0.35);
+  border-radius: 999px;
+  padding: 0.55em 1.3em;
+  cursor: pointer;
+}
+.journey-chapter-link:hover {
+  background: rgba(90, 31, 27, 0.07);
+}
+
+/* Right page: photos, then "Something I learned" at the bottom */
+.journey-photos-page .book-page-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.journey-photos {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 0.8em;
+  grid-template-columns: repeat(var(--cols, 1), 1fr);
+}
+.journey-photos.n-2 { --cols: 2; }
+.journey-photos.n-3 { --cols: 3; }
+.journey-photos.n-4 { --cols: 2; }
+.journey-photo {
+  position: relative;
+  min-height: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff;
+  padding: 0.45em 0.45em 0;
+  box-shadow: 0 6px 16px rgba(43, 33, 24, 0.25);
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.journey-photo:nth-child(odd) { transform: rotate(-0.8deg); }
+.journey-photo:nth-child(even) { transform: rotate(0.9deg); }
+.journey-photo img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  display: block;
+}
+.journey-photo span {
+  padding: 0.45em 0.2em 0.55em;
+  font-size: 0.78em;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.journey-postcard {
+  flex: 1;
+  min-height: 8em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  border: 2px dashed rgba(90, 31, 27, 0.35);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(135deg, rgba(90, 31, 27, 0.05) 0 12px, transparent 12px 24px),
+    #fbf5e8;
+  text-align: center;
+}
+.journey-postcard-greeting {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.journey-postcard strong {
+  font-size: 1.9em;
+  line-height: 1.15;
+  color: var(--leather);
+}
+.journey-postcard-years {
+  font-variant-numeric: oldstyle-nums;
+  color: var(--ink-soft);
+}
+
+.journey-learned-row {
+  flex: none;
+  display: flex;
+  /* ends just above the corner map */
+  padding-bottom: calc(var(--mini) - var(--bar) - 12px);
+}
+.journey-learned {
+  flex: 1;
+  padding: 0.9em 1.1em;
+  border-left: 4px solid var(--gilt);
+  background: #fbf3df;
+  border-radius: 0 6px 6px 0;
+}
+.journey-learned h3 {
+  margin: 0 0 0.3em;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--leather);
+}
+.journey-learned p {
+  margin: 0;
+  font-size: 1.02em;
+  line-height: 1.5;
+  font-style: italic;
+}
+.journey-map-spacer {
+  display: none;
+}
+
+/* The map: big in the middle while walking, small in the corner while reading */
+.journey-map {
+  position: fixed;
+  z-index: 2;
+  right: 14px;
+  bottom: 14px;
+  width: var(--mini);
+  height: var(--mini);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 6px;
+  box-sizing: border-box;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  transition:
+    right 0.65s cubic-bezier(0.6, 0, 0.3, 1),
+    bottom 0.65s cubic-bezier(0.6, 0, 0.3, 1),
+    width 0.65s cubic-bezier(0.6, 0, 0.3, 1),
+    height 0.65s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.journey.walking .journey-map {
+  right: calc(50vw - var(--big) / 2);
+  bottom: calc(50vh - var(--big) / 2 + 10px);
+  width: var(--big);
+  height: var(--big);
+}
+.journey-map .book-map {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+}
+.journey-map .book-map-seal.active .book-map-seal-bg {
+  stroke-width: 3.2;
+  fill: #fff2cf;
+}
+.journey-walker {
+  pointer-events: none;
+}
+.journey.walking .journey-hop {
+  animation: journey-hop 0.28s ease-in-out infinite alternate;
+}
+@keyframes journey-hop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-9px); }
+}
+
+.journey-status {
+  position: fixed;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(50vh - var(--big) / 2 - 34px);
+  margin: 0;
+  text-align: center;
+  color: #f4e6c8;
+  font-style: italic;
+  font-size: 17px;
+  animation: journey-fade 0.3s ease-out;
+}
+.journey-status strong {
+  font-style: normal;
+  color: var(--gilt);
+}
+
+.journey-controls {
+  position: fixed;
+  z-index: 1;
+  left: var(--edge);
+  right: calc(var(--mini) + 30px);
+  bottom: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.journey-controls button {
+  font: 600 15px/1 var(--serif);
+  letter-spacing: 0.04em;
+  color: #f4e6c8;
+  background: transparent;
+  border: 1px solid rgba(217, 180, 106, 0.45);
+  border-radius: 999px;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+.journey-controls button:hover:not(:disabled) {
+  background: rgba(217, 180, 106, 0.15);
+  border-color: var(--gilt);
+}
+.journey-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.journey-count {
+  color: #d9c7a3;
+  font-style: italic;
+  font-size: 14px;
+  min-width: 7em;
+  text-align: center;
+}
+
+/* ── Phones: one long page, map in the corner ── */
+@media (max-width: 760px) {
+  .journey {
+    --mini: 118px;
+    --big: min(94vw, 70vh);
+    --edge: 10px;
+    --bar: 64px;
+  }
+  .journey-back {
+    top: 12px;
+    left: 12px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+  .journey-back-long {
+    display: none;
+  }
+  .guide-options {
+    grid-template-columns: 1fr;
+  }
+  .guide-option {
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+  }
+  .guide-option .guide {
+    width: 64px;
+    height: 64px;
+  }
+  .journey-book {
+    flex-direction: column;
+    overflow-y: auto;
+    top: 60px;
+    border-radius: 6px;
+  }
+  .journey-slot {
+    flex: none;
+  }
+  .journey-slot .book-page {
+    position: relative;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--paper);
+  }
+  .journey-slot .book-page-inner {
+    position: relative;
+    overflow: visible;
+    padding: 22px 18px;
+  }
+  .journey-photos {
+    flex: none;
+    grid-template-columns: 1fr;
+  }
+  .journey-photo img {
+    flex: none;
+    height: auto;
+    max-height: 70vh;
+  }
+  .journey-learned-row {
+    padding-bottom: calc(var(--mini) - var(--bar) + 30px);
+  }
+  .journey-controls {
+    left: 8px;
+    right: calc(var(--mini) + 20px);
+    bottom: 12px;
+    gap: 6px;
+  }
+  .journey-controls button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .journey-count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-map,
+  .journey-book {
+    transition: none;
+  }
+  .journey.walking .journey-hop {
+    animation: none;
+  }
+}
+
+/* ───────────── Ask the guide ───────────── */
+.journey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: 1.4em;
+}
+.journey-actions .journey-chapter-link {
+  margin-top: 0;
+}
+.journey-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font: 600 0.95em var(--serif);
+  color: #fdf3dc;
+  background: var(--leather);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.35em 1.2em 0.35em 0.5em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(90, 31, 27, 0.3);
+}
+.journey-ask:hover {
+  background: #73291f;
+}
+.journey-ask:hover .guide {
+  animation: guide-bounce 0.4s ease-in-out infinite alternate;
+}
+
+.guide-chat {
+  position: fixed;
+  z-index: 20;
+  left: calc(var(--edge) + 12px);
+  bottom: calc(var(--bar) + 12px);
+  width: min(430px, calc(100vw - 2 * var(--edge) - 24px));
+  height: min(560px, calc(100vh - var(--bar) - 110px));
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 1px solid var(--paper-edge);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: guide-chat-in 0.25s ease-out;
+  overflow: hidden;
+}
+@keyframes guide-chat-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.guide-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--paper-edge);
+}
+.guide-chat-head div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.guide-chat-head strong {
+  font-size: 17px;
+}
+.guide-chat-head span {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.guide-chat-close {
+  font: 600 13px var(--serif);
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid var(--paper-edge);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.guide-chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.guide-chat-msg {
+  margin: 0;
+  max-width: 86%;
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.guide-chat-msg.assistant {
+  align-self: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-bottom-left-radius: 4px;
+}
+.guide-chat-msg.user {
+  align-self: flex-end;
+  color: #fdf3dc;
+  background: var(--leather);
+  border-bottom-right-radius: 4px;
+}
+.guide-chat-msg.typing {
+  display: flex;
+  gap: 5px;
+  padding: 13px 15px;
+}
+.guide-chat-msg.typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  animation: guide-typing 1s ease-in-out infinite;
+}
+.guide-chat-msg.typing span:nth-child(2) { animation-delay: 0.15s; }
+.guide-chat-msg.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes guide-typing {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+.guide-chat-notice {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: #8f2a22;
+}
+.guide-chat-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.guide-chat-suggestions button {
+  font: italic 14px var(--serif);
+  color: var(--leather);
+  background: none;
+  border: 1px solid rgba(90, 31, 27, 0.3);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.guide-chat-suggestions button:hover {
+  background: rgba(90, 31, 27, 0.07);
+}
+.guide-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--paper-edge);
+}
+.guide-chat-form textarea {
+  flex: 1;
+  resize: none;
+  font: 15px/1.4 var(--serif);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--paper-edge);
+  border-radius: 10px;
+  padding: 9px 11px;
+  max-height: 120px;
+}
+.guide-chat-form textarea:focus {
+  outline: 2px solid rgba(217, 180, 106, 0.7);
+  outline-offset: 0;
+}
+.guide-chat-form button {
+  font: 600 15px var(--serif);
+  color: #fdf3dc;
+  background: var(--leather);
+  border: 0;
+  border-radius: 10px;
+  padding: 0 18px;
+  cursor: pointer;
+}
+.guide-chat-form button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .guide-chat {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: 60px;
+    bottom: calc(var(--bar) + 6px);
+    height: auto;
+  }
+}
+
+/* ───────────── "Does Bobby have experience with…?" ───────────── */
+.guide-picker-card > p.guide-hello {
+  font-style: normal;
+  color: var(--ink);
+}
+.finder {
+  margin: 22px auto 0;
+  max-width: 34em;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(90, 31, 27, 0.3);
+  text-align: left;
+}
+.finder-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.finder-row {
+  display: flex;
+  gap: 8px;
+}
+.finder-row input {
+  flex: 1;
+  min-width: 0;
+  font: 15px var(--serif);
+  color: var(--ink);
+  padding: 10px 12px;
+  background: #fffdf7;
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 10px;
+  outline: none;
+}
+.finder-row input:focus {
+  border-color: var(--leather);
+}
+.finder-row button {
+  font: 600 15px var(--serif);
+  color: #fdf3dc;
+  background: var(--leather);
+  border: 0;
+  border-radius: 10px;
+  padding: 0 18px;
+  cursor: pointer;
+}
+.finder-row button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.finder-status {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.finder-result {
+  margin-top: 12px;
+  animation: journey-fade 0.25s ease-out;
+}
+.finder-reply {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.finder-matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.finder-matches button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: #fffaf0;
+  border: 1px solid var(--paper-edge);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.finder-matches button:hover,
+.finder-matches button:focus-visible {
+  border-color: var(--leather);
+  background: #fff4dc;
+  outline: none;
+}
+.finder-matches strong {
+  display: block;
+  font-size: 14px;
+}
+.finder-matches small {
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.finder-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+/* In the contents menu */
+.finder.compact {
+  margin: 12px 0 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.finder.compact .finder-form label {
+  font-size: 13px;
+}
+.finder.compact .finder-row input {
+  font-size: 14px;
+  padding: 8px 10px;
+}
+.finder.compact .finder-reply {
+  font-size: 13.5px;
+}
+.finder.compact .finder-result {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.guide-picker-card {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}

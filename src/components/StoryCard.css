@@ -1,0 +1,8 @@
+.story-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.story-headline { margin: 0 0 0.75rem; font-weight: 600; }
+.spar { margin: 0; display: grid; gap: 0.6rem; }
+.spar-part { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; }
+.spar-part dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); padding-top: 0.2rem; }
+.spar-part dd { margin: 0; }
+.story-draft { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--muted); font-style: italic; }
+@media (max-width: 600px) { .spar-part { grid-template-columns: 1fr; gap: 0.1rem; } }

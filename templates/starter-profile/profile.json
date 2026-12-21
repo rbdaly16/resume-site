@@ -1,0 +1,234 @@
+{
+  "handle": "bobby-daly",
+  "name": "Bobby Daly",
+  "headline": "Placeholder headline",
+  "location": "City, ST",
+  "tagline": "One-line positioning statement — the role you want and the value you bring.",
+  "summary": "Two to three sentences summarizing your background, strengths, and what you're looking for next. Replace this placeholder with your own words.",
+  "email": "you@example.com",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/"
+    }
+  ],
+  "theme": {
+    "accent": "#5b9dff"
+  },
+  "entries": [
+    {
+      "id": "undergrad",
+      "kind": "education",
+      "title": "B.A., Placeholder Major",
+      "org": "College Name",
+      "location": {
+        "label": "Boston, MA",
+        "lat": 42.3601,
+        "lng": -71.0589
+      },
+      "start": "2016-09",
+      "end": "2020-05",
+      "summary": "Honors, activities, or relevant coursework.",
+      "whyStarted": "Placeholder: why you chose this school and program.",
+      "bullets": [
+        {
+          "id": "u1",
+          "text": "Led a student organization of 40 members, growing event attendance by 60%"
+        },
+        {
+          "id": "u2",
+          "text": "Senior thesis on a placeholder topic, awarded departmental honors"
+        }
+      ],
+      "media": [
+        {
+          "id": "u-photo",
+          "type": "image",
+          "src": "media/placeholder-campus.svg",
+          "caption": "Placeholder photo — replace with your own."
+        }
+      ]
+    },
+    {
+      "id": "internship",
+      "kind": "internship",
+      "title": "Summer Analyst",
+      "org": "Internship Company",
+      "location": {
+        "label": "Chicago, IL",
+        "lat": 41.8781,
+        "lng": -87.6298
+      },
+      "start": "2019-06",
+      "end": "2019-08",
+      "bullets": [
+        {
+          "id": "i1",
+          "text": "Built a reporting dashboard for the sales team, saving 5 hours of manual work per week"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "first-job",
+      "kind": "job",
+      "title": "Analyst",
+      "org": "First Company",
+      "location": {
+        "label": "New York, NY",
+        "lat": 40.7128,
+        "lng": -74.006
+      },
+      "start": "2020-07",
+      "end": "2022-12",
+      "whyStarted": "Placeholder: what drew you to this role.",
+      "whyLeft": "Placeholder: why you moved on.",
+      "bullets": [
+        {
+          "id": "f1",
+          "text": "Automated the monthly forecast model in Python, cutting turnaround from 4 days to 1",
+          "story": {
+            "situation": "Placeholder story. When I joined the analytics team, every forecast was rebuilt by hand in spreadsheets at the end of each month.",
+            "problem": "The process took four days, broke whenever inputs changed, and left leadership waiting on numbers they needed for planning.",
+            "action": "I rebuilt the model as a Python pipeline that pulled the raw data, ran the checks automatically, and produced the same report every time.",
+            "result": "Turnaround dropped from four days to one, and the team used the freed-up time for deeper analysis instead of copy-pasting.",
+            "updatedAt": "2026-12-18"
+          }
+        },
+        {
+          "id": "f2",
+          "text": "Presented quarterly insights to senior leadership, which informed a $2M budget reallocation"
+        },
+        {
+          "id": "f3",
+          "text": "Mentored two new analysts through onboarding"
+        }
+      ],
+      "media": [
+        {
+          "id": "f-article",
+          "type": "article",
+          "src": "https://example.com/",
+          "caption": "Placeholder article about this project"
+        }
+      ]
+    },
+    {
+      "id": "side-project",
+      "kind": "founder",
+      "title": "Co-founder",
+      "org": "Side Project",
+      "location": {
+        "label": "Austin, TX",
+        "lat": 30.2672,
+        "lng": -97.7431
+      },
+      "start": "2021-03",
+      "end": "2022-06",
+      "bullets": [
+        {
+          "id": "s1",
+          "text": "Launched a small product with a co-founder and grew it to 1,000 users in six months"
+        }
+      ],
+      "media": [
+        {
+          "id": "s-link",
+          "type": "link",
+          "src": "https://example.com/",
+          "caption": "Placeholder project website"
+        }
+      ]
+    },
+    {
+      "id": "previous-job",
+      "kind": "job",
+      "title": "Senior Associate",
+      "org": "Previous Company",
+      "location": {
+        "label": "San Francisco, CA",
+        "lat": 37.7749,
+        "lng": -122.4194
+      },
+      "start": "2023-01",
+      "end": "2025-07",
+      "bullets": [
+        {
+          "id": "p1",
+          "text": "Led a cross-functional project of 8 people, increasing customer retention by 12%"
+        },
+        {
+          "id": "p2",
+          "text": "Owned the vendor evaluation process, reducing annual software spend by 15%"
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "grad-school",
+      "kind": "education",
+      "title": "Graduate Degree, Concentration",
+      "org": "University Name",
+      "location": {
+        "label": "Seattle, WA",
+        "lat": 47.6062,
+        "lng": -122.3321
+      },
+      "start": "2025-08",
+      "end": "2027-05",
+      "endLabel": "Expected",
+      "summary": "Honors, activities, or relevant coursework.",
+      "bullets": [
+        {
+          "id": "g1",
+          "text": "Placeholder: a club, project, or course highlight"
+        }
+      ],
+      "media": []
+    }
+  ],
+  "skills": [
+    {
+      "label": "Technical",
+      "items": [
+        "Python",
+        "SQL",
+        "Excel",
+        "Power BI"
+      ]
+    },
+    {
+      "label": "Business",
+      "items": [
+        "Financial modeling",
+        "Strategy",
+        "Project management"
+      ]
+    },
+    {
+      "label": "Languages & interests",
+      "items": [
+        "Language",
+        "Interest"
+      ]
+    }
+  ],
+  "philosophy": [
+    {
+      "question": "What does a good life look like to you?",
+      "answer": "Placeholder answer."
+    },
+    {
+      "question": "What's a belief you changed your mind about?",
+      "answer": "Placeholder answer."
+    },
+    {
+      "question": "What do you want people to say about working with you?",
+      "answer": "Placeholder answer."
+    }
+  ]
+}

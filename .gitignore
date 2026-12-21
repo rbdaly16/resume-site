@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+# Public, non-secret build settings (the guide agent's address). Never put keys in these.
+!.env.development
+!.env.production
+.DS_Store
+.claude/settings.local.json
+*.tsbuildinfo
+# Private notes, kept off the public repo.
+RESUME-SUGGESTIONS.md

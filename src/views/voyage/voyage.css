@@ -1,0 +1,853 @@
+/* ===== The voyage: shared ===== */
+.voyage {
+  --vy-glow: #4ff0ff;
+  --vy-pink: #ff4fd8;
+  --vy-ink: #e9fbff;
+  --vy-panel: rgba(8, 18, 38, 0.78);
+  /* The curved console. The corners beside it stay free for Robot Bobby. */
+  --dash-w: min(860px, max(520px, calc(100vw - 300px)));
+  --dash-h: calc(var(--dash-w) * 0.24 + 40px);
+  --top: 52px;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #050816;
+  color: var(--vy-ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.voyage input,
+.voyage textarea { user-select: text; -webkit-user-select: text; }
+
+.vy-stars {
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #cfefff, transparent),
+    radial-gradient(1.5px 1.5px at 200px 160px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 200px, #ffd6f7, transparent),
+    radial-gradient(2px 2px at 260px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 240px, #cfefff, transparent);
+  background-size: 320px 280px;
+  opacity: 0.85;
+}
+.vy-stars.drifting { animation: vy-drift 60s linear infinite; }
+.vy-stars.drifting.fast { animation-duration: 2.5s; }
+@keyframes vy-drift { to { transform: translateX(-320px); } }
+
+.vy-bubble {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(300px, 64vw);
+  padding: 0.6rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(10, 24, 48, 0.9);
+  border: 1px solid var(--vy-glow);
+  box-shadow: 0 0 18px rgba(79, 240, 255, 0.35);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  animation: vy-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+@keyframes vy-pop { from { opacity: 0; transform: translateY(8px) scale(0.85); } }
+
+.vy-walker { position: absolute; z-index: 4; transform: translate(-50%, -100%); pointer-events: none; }
+.astronaut { display: block; overflow: visible; transition: transform 0.12s; }
+.astronaut-leg { transform-box: fill-box; transform-origin: top center; }
+.astronaut.walking .astronaut-leg-front { animation: vy-step 0.36s ease-in-out infinite alternate; }
+.astronaut.walking .astronaut-leg-back { animation: vy-step 0.36s ease-in-out infinite alternate-reverse; }
+.astronaut.walking { animation: vy-bob 0.36s ease-in-out infinite alternate; }
+@keyframes vy-step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes vy-bob { to { translate: 0 -2px; } }
+
+.robot-antenna { animation: vy-blink 1.4s steps(2) infinite; }
+.robot-eye { animation: vy-eyes 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes vy-blink { 50% { opacity: 0.3; } }
+@keyframes vy-eyes { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.robot-wave .robot-wave-hand { animation: vy-wave 0.9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom left; }
+@keyframes vy-wave { to { transform: translate(4px, -4px); } }
+
+/* ===== Console: a curved, see-through dashboard along the bottom, like a car's ===== */
+.vy-console {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 0;
+  width: var(--dash-w);
+  height: var(--dash-h);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* The glass arc itself, tipped back a little. */
+.vy-console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(143, 246, 255, 0.05) 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at 50% 100%, rgba(79, 240, 255, 0.22), rgba(40, 70, 140, 0.16) 55%, rgba(10, 20, 50, 0.06) 75%);
+  border-top: 2px solid rgba(79, 240, 255, 0.75);
+  box-shadow: 0 -6px 30px rgba(79, 240, 255, 0.35), inset 0 10px 30px rgba(79, 240, 255, 0.18);
+  backdrop-filter: blur(5px);
+  -webkit-mask: linear-gradient(#000 60%, rgba(0, 0, 0, 0.85));
+  mask: linear-gradient(#000 60%, rgba(0, 0, 0, 0.85));
+  pointer-events: auto;
+}
+/* A second, inner arc line for the hologram look. */
+.vy-console::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 62%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border: 1px solid rgba(255, 79, 216, 0.45);
+  border-bottom: 0;
+  box-shadow: 0 0 14px rgba(255, 79, 216, 0.25);
+  pointer-events: none;
+}
+.vy-readout {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0.7rem;
+  transform: translateX(-50%);
+  width: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  line-height: 1.25;
+  pointer-events: auto;
+}
+.vy-readout strong { max-width: 100%; font-size: 1rem; color: #fff; text-shadow: 0 0 10px rgba(79, 240, 255, 0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vy-readout span { max-width: 100%; font-size: 0.74rem; color: #bdeeff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vy-readout .vy-readout-label { color: #ff8ae6; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.62rem; }
+/* Buttons sit along the arc: each gets an angle from the component. */
+.vy-console-buttons { position: absolute; inset: 0; z-index: 1; }
+.vy-console-buttons .vy-btn {
+  position: absolute;
+  left: calc(50% + cos(var(--a)) * var(--dash-w) * 0.4);
+  bottom: calc(sin(var(--a)) * var(--dash-h) * 0.72 + 6px);
+  translate: -50% 0;
+  rotate: calc((90deg - var(--a)) * 0.3);
+  pointer-events: auto;
+}
+.vy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(79, 240, 255, 0.45);
+  background: rgba(79, 240, 255, 0.07);
+  color: #d9fbff;
+  font: 600 0.85rem/1 "Inter", sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.vy-btn:hover { background: rgba(79, 240, 255, 0.18); box-shadow: 0 0 14px rgba(79, 240, 255, 0.45); transform: translateY(-1px); }
+.vy-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.vy-btn.primary {
+  background: linear-gradient(90deg, #22d3ee, #a855f7 60%, #ff4fd8);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.6);
+  animation: vy-primary 2.4s ease-in-out infinite;
+}
+@keyframes vy-primary { 50% { box-shadow: 0 0 28px rgba(255, 79, 216, 0.8); } }
+.vy-btn[aria-pressed="true"] { border-color: var(--vy-pink); color: #ffd6f7; }
+.vy-btn-icon { display: inline-flex; }
+.vy-btn-icon svg { display: block; }
+
+.vy-skip,
+.vy-back-doors {
+  position: absolute;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(79, 240, 255, 0.45);
+  background: rgba(6, 12, 28, 0.7);
+  color: #bff6ff;
+  font: 600 0.8rem/1 "Inter", sans-serif;
+  cursor: pointer;
+}
+.vy-skip { left: 1rem; bottom: 1rem; }
+.vy-back-doors { left: 1rem; top: 1rem; }
+.vy-skip:hover,
+.vy-back-doors:hover { background: rgba(79, 240, 255, 0.18); }
+
+/* ===== Launch pad ===== */
+.launchpad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #050816 0%, #1b1446 55%, #5a2a6e 74%);
+  cursor: pointer;
+}
+.launchpad-moon {
+  position: absolute;
+  left: 12%;
+  top: 10%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8e1, #d8cfb8 60%, #a79f8b);
+  box-shadow: 0 0 40px rgba(255, 248, 225, 0.4);
+}
+.launchpad-city {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background:
+    linear-gradient(90deg, transparent 0 4%, #1d1640 4% 9%, transparent 9% 12%, #241b4f 12% 15%, transparent 15% 22%, #1d1640 22% 30%, transparent 30% 34%, #241b4f 34% 37%, transparent 37%) bottom / 100% 70% no-repeat,
+    linear-gradient(90deg, transparent 0 9%, #15102f 9% 12%, transparent 12% 18%, #15102f 18% 22%, transparent 22% 30%, #15102f 30% 34%, transparent 34%) bottom / 100% 100% no-repeat;
+  opacity: 0.9;
+}
+.launchpad-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(79, 240, 255, 0.25) 0 1px, transparent 1px 80px),
+    linear-gradient(180deg, #2a1846, #0c0820);
+  border-top: 2px solid var(--vy-glow);
+  box-shadow: 0 -6px 24px rgba(79, 240, 255, 0.35);
+}
+.launchpad-ship {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: vy-hover 3s ease-in-out infinite;
+  transition: filter 0.3s;
+}
+.launchpad-ship .ship { display: block; width: 100%; height: auto; }
+.launchpad-ship:hover,
+.launchpad-ship.ready { filter: drop-shadow(0 0 14px rgba(79, 240, 255, 0.9)); }
+.launchpad-ship.ready .ship-hatch { fill: #8ff6ff; }
+.launchpad-ship:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 12px; }
+.launchpad-pad {
+  position: absolute;
+  left: 18%;
+  right: 12%;
+  bottom: -14px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(79, 240, 255, 0.8), transparent 70%);
+}
+@keyframes vy-hover { 50% { transform: translateY(-6px); } }
+.launchpad-bubble { transform: translate(-50%, -100%); }
+.launchpad-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(6, 12, 28, 0.7);
+  border: 1px solid rgba(79, 240, 255, 0.35);
+  font-size: 0.85rem;
+  color: #bff6ff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.launchpad.boarding .vy-walker { animation: vy-board 0.7s ease-in forwards; }
+.launchpad.boarding .launchpad-ship { animation: vy-liftoff 1s ease-in 0.4s forwards; }
+@keyframes vy-board { to { opacity: 0; scale: 0.4; } }
+@keyframes vy-liftoff { to { transform: translateY(-40px); } }
+.ship-flame { animation: vy-flame 0.12s linear infinite alternate; transform-box: fill-box; transform-origin: right center; }
+@keyframes vy-flame { to { transform: scaleX(1.25); opacity: 0.8; } }
+
+/* ===== Cockpit ===== */
+.cockpit { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 120%, #1e2a4a, #070b18 70%); }
+.cockpit-window {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: calc(var(--top) + 8px);
+  bottom: calc(var(--dash-h) + 16px);
+  overflow: hidden;
+  border-radius: 40% 40% 18% 18% / 30% 30% 12% 12%;
+  background: radial-gradient(ellipse at 50% 60%, #0d1640, #03040f 75%);
+  box-shadow: 0 0 0 10px #232c44, 0 0 0 12px #4a5774, inset 0 0 60px rgba(79, 240, 255, 0.25);
+}
+.cockpit-earth {
+  position: absolute;
+  right: 14%;
+  top: 22%;
+  width: clamp(80px, 14vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 22% 30% at 38% 40%, #4f9a5e 0 90%, transparent 100%),
+    radial-gradient(ellipse 18% 14% at 64% 62%, #5aa56a 0 90%, transparent 100%),
+    radial-gradient(ellipse 50% 10% at 50% 8%, rgba(255, 255, 255, 0.8) 0 60%, transparent 100%),
+    radial-gradient(circle at 35% 35%, #7fd3ff, #2b6cb0 45%, #0b2447 75%);
+  box-shadow: 0 0 40px rgba(127, 211, 255, 0.45), inset -18px -10px 30px rgba(0, 0, 0, 0.55);
+  animation: vy-hover 8s ease-in-out infinite;
+}
+.cockpit-frame {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgba(74, 87, 116, 0.8) 49.6% 50.4%, transparent 50.4%);
+  pointer-events: none;
+}
+.cockpit-dash {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 24%;
+  height: 22px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.cockpit-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--vy-glow);
+  box-shadow: 0 0 10px var(--vy-glow);
+  animation: vy-blink 2s steps(2) infinite;
+}
+.cockpit-light:nth-child(3n) { background: var(--vy-pink); box-shadow: 0 0 10px var(--vy-pink); }
+.cockpit-light:nth-child(4n) { background: #ffd166; box-shadow: 0 0 10px #ffd166; }
+
+/* ===== Travel ===== */
+.travel { position: absolute; inset: 0; background: #03040f; }
+.warp-date {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 16px;
+  background: rgba(3, 4, 18, 0.62);
+  border: 1px solid rgba(79, 240, 255, 0.5);
+  box-shadow: 0 0 40px rgba(79, 240, 255, 0.3);
+  backdrop-filter: blur(4px);
+}
+.warp-date-label { font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--vy-pink); }
+.warp-date-value {
+  font: 700 clamp(1.8rem, 6vw, 3.4rem) / 1 ui-monospace, "SF Mono", Menlo, monospace;
+  color: #fff;
+  text-shadow: 0 0 14px var(--vy-glow), 0 0 40px rgba(79, 240, 255, 0.6);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.warp-date.done .warp-date-value { animation: vy-lock 0.5s ease-out; color: #ffd6f7; text-shadow: 0 0 14px var(--vy-pink), 0 0 40px rgba(255, 79, 216, 0.6); }
+@keyframes vy-lock { from { transform: scale(1.3); } }
+
+.solar { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #0a1030, #03040f 70%); }
+.planet { position: absolute; border-radius: 50%; top: 50%; left: 110%; animation: vy-pass 1.6s cubic-bezier(0.4, 0, 0.7, 1) forwards; }
+.planet.neptune { width: 90px; height: 90px; margin-top: -200px; background: radial-gradient(circle at 35% 35%, #8ad0ff, #2f5fd1 60%, #12245a); animation-delay: 0s; }
+.planet.saturn { width: 130px; height: 130px; margin-top: 60px; background: radial-gradient(circle at 35% 35%, #fff1c9, #d9b36c 55%, #7a5a26); animation-delay: 0.45s; }
+.saturn-ring { position: absolute; left: -45%; right: -45%; top: 42%; height: 18%; border-radius: 50%; border: 6px solid rgba(233, 210, 160, 0.8); transform: rotate(-18deg); }
+.planet.jupiter { width: 170px; height: 170px; margin-top: -140px; background: repeating-linear-gradient(170deg, #e8c39e 0 12px, #b9774e 12px 22px, #f1dcc0 22px 34px); box-shadow: inset -24px -12px 40px rgba(0, 0, 0, 0.5); animation-delay: 0.9s; }
+.planet.mars { width: 70px; height: 70px; margin-top: 90px; background: radial-gradient(circle at 35% 35%, #ffb38a, #d1532c 60%, #6b2314); animation-delay: 1.4s; }
+.planet.moon { width: 50px; height: 50px; margin-top: -60px; background: radial-gradient(circle at 35% 35%, #f5f5f5, #a7a7a7 70%); animation-delay: 1.9s; }
+@keyframes vy-pass {
+  from { left: 110%; transform: scale(0.6); }
+  to { left: -30%; transform: scale(1.4); }
+}
+.planet.earth {
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: radial-gradient(circle at 35% 35%, #9fe0ff, #2b6cb0 45%, #0b2447 80%);
+  box-shadow: 0 0 40px rgba(127, 211, 255, 0.6);
+  transform: scale(0);
+  animation: vy-earth 1.6s cubic-bezier(0.6, 0, 0.9, 0.4) 2.2s forwards;
+}
+@keyframes vy-earth {
+  0% { transform: scale(0.1); }
+  100% { transform: scale(14); }
+}
+
+/* .travel prefix: MapLibre's own CSS sets position: relative on the map container. */
+.travel .travel-globe { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; background: #03040f; }
+.travel.stage-globe .travel-globe,
+.travel.stage-land .travel-globe { opacity: 1; }
+.travel-globe .maplibregl-ctrl-attrib { font-size: 10px; }
+.travel-globe .svg-globe { position: absolute; inset: 0; overflow: hidden; }
+.travel-globe .svg-globe-svg { width: 100%; height: 100%; display: block; }
+.travel-globe .svg-globe-graticule { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 0.6; }
+.travel-globe .svg-globe-land { fill: #3f7a5a; }
+.travel-globe .svg-globe-borders { fill: none; stroke: rgba(13, 17, 23, 0.55); stroke-width: 0.6; }
+
+.travel-hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.travel-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border: 2px solid var(--vy-pink);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(255, 79, 216, 0.7);
+  animation: vy-lockon 1.4s ease-in-out infinite;
+}
+.travel-reticle::before,
+.travel-reticle::after { content: ""; position: absolute; background: var(--vy-pink); }
+.travel-reticle::before { left: 50%; top: -14px; bottom: -14px; width: 2px; margin-left: -1px; }
+.travel-reticle::after { top: 50%; left: -14px; right: -14px; height: 2px; margin-top: -1px; }
+@keyframes vy-lockon { 50% { transform: scale(0.8); } }
+.travel-alt {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 96px);
+  transform: translateX(-50%);
+  font: 700 0.9rem/1 ui-monospace, Menlo, monospace;
+  color: #fff;
+  text-shadow: 0 0 8px #000, 0 0 12px var(--vy-pink);
+  letter-spacing: 0.12em;
+}
+
+.travel-ship { position: absolute; z-index: 4; left: 50%; top: 50%; width: 220px; margin: -58px 0 0 -110px; pointer-events: none; transition: all 0.8s ease; }
+.travel-ship .ship { display: block; width: 100%; height: auto; }
+.travel-ship.planets { width: 160px; margin: -42px 0 0 -80px; }
+.travel-ship.globe { width: 90px; margin: 60px 0 0 -45px; transform: rotate(28deg); animation: vy-jitter 0.25s linear infinite; }
+.travel-ship-heading { transition: transform 0.9s ease; }
+.travel-ship-heading .ship { display: block; width: 100%; height: auto; }
+/* Over the globe the ship sits on the map's centre, on the route line, pointing along it. */
+.over-earth .travel-ship.globe { width: 110px; margin: -29px 0 0 -55px; transform: none; }
+.travel.over-earth .travel-globe { opacity: 1; transition: none; }
+/* Touchdown: the ship settles gently onto the spot and fades into the landing scene. */
+.travel-ship.land { width: 70px; margin: -18px 0 0 -35px; transform: none; opacity: 0; transition: width 1.4s ease-out, margin 1.4s ease-out, opacity 0.6s ease 1s; }
+.land-glow {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 246, 255, 0.55), rgba(79, 240, 255, 0) 70%);
+  animation: vy-land 1.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes vy-land { from { transform: scale(0.2); opacity: 0; } 50% { opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+/* Route pins on the globe (the world view's look, re-done here). */
+.travel .world-pin {
+  display: flex; align-items: center; gap: 0.2rem; padding: 0.12rem 0.4rem 0.12rem 0.18rem;
+  background: rgba(6, 12, 28, 0.85); color: #e9fbff; border: 2px solid var(--kind, var(--vy-glow)); border-radius: 999px;
+  font-size: 0.78rem; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); pointer-events: none;
+}
+.travel .world-pin-num { display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--kind, var(--vy-glow)); color: #0d1117; font-weight: 700; font-size: 0.7rem; }
+.travel .world-pin.active { box-shadow: 0 0 0 5px rgba(79, 240, 255, 0.35); }
+.travel .svg-globe-route { fill: none; stroke: #ff5fa2; stroke-width: 3; stroke-dasharray: 6 6; stroke-linecap: round; }
+.travel .svg-globe-pins { position: absolute; inset: 0; pointer-events: none; }
+.travel .svg-globe-pins .world-pin { position: absolute; left: 0; top: 0; }
+@keyframes vy-jitter { 50% { translate: 1px -1px; } }
+
+
+@keyframes vy-shake {
+  10%, 50%, 90% { transform: translate(-8px, 4px); }
+  30%, 70% { transform: translate(8px, -4px); }
+}
+.crash-flash { position: absolute; inset: 0; z-index: 6; background: #fff; animation: vy-flash 1.2s ease-out forwards; pointer-events: none; }
+@keyframes vy-flash { from { opacity: 1; } to { opacity: 0; } }
+.crash-smoke { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.crash-smoke span {
+  position: absolute;
+  bottom: 30%;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 205, 212, 0.9), rgba(140, 145, 152, 0) 70%);
+  animation: vy-smoke 1.2s ease-out backwards;
+}
+@keyframes vy-smoke { from { transform: scale(0.2) translateY(60px); opacity: 0; } 40% { opacity: 1; } to { transform: scale(2.4) translateY(-80px); opacity: 0; } }
+
+.travel-destination {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  top: var(--top);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: 14px;
+  background: var(--vy-panel);
+  border: 1px solid rgba(79, 240, 255, 0.55);
+  box-shadow: 0 0 24px rgba(79, 240, 255, 0.3);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: center;
+  max-width: calc(100% - 2rem);
+}
+.travel-destination-label { color: var(--vy-pink); font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.travel-destination strong { font-size: clamp(1.1rem, 3.4vw, 1.6rem); color: #fff; text-shadow: 0 0 10px var(--vy-glow); }
+.travel-destination span:last-child { font-size: 0.8rem; color: #9fdfff; }
+.travel-destination-org { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; justify-content: center; }
+/* Logos sit on a light chip so dark logos stay readable on the hologram. */
+.vy-logo { height: 22px; width: auto; max-width: 110px; object-fit: contain; padding: 3px 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.92); }
+.travel .world-pin-logo { height: 18px; width: auto; max-width: 64px; object-fit: contain; padding: 1px 3px; border-radius: 4px; background: #fff; }
+.vy-typed { display: inline-block; overflow: hidden; white-space: nowrap; animation: vy-type 1.1s steps(24) backwards; max-width: 100%; }
+@keyframes vy-type { from { max-width: 0; } to { max-width: 100%; } }
+
+/* ===== Landed: one screen, two scrolls ===== */
+.landed { position: absolute; inset: 0; overflow: hidden; animation: vy-fadein 0.9s ease; }
+@keyframes vy-fadein { from { opacity: 0; } }
+.landed-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0c1230 0%, color-mix(in srgb, var(--sky) 70%, #0c1230) 55%, var(--sky) 100%); }
+.landed-sky::after {
+  content: "";
+  position: absolute;
+  right: 40%;
+  top: calc(var(--top) + 20px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d5, #ffd98a 60%, transparent 70%);
+  box-shadow: 0 0 60px rgba(255, 217, 138, 0.6);
+}
+.landed-far,
+.landed-near-hills { position: absolute; left: 0; right: 0; pointer-events: none; }
+.landed-far {
+  bottom: calc(var(--dash-h) + 50px);
+  height: 160px;
+  background: radial-gradient(ellipse 160px 120px at 120px 160px, color-mix(in srgb, var(--sky) 40%, #1b2340) 98%, transparent) 0 0 / 360px 160px repeat-x;
+  opacity: 0.8;
+}
+.landed-near-hills {
+  bottom: var(--dash-h);
+  height: 70px;
+  background: radial-gradient(ellipse 140px 70px at 100px 70px, color-mix(in srgb, var(--sky) 25%, #142033) 98%, transparent) 0 0 / 260px 70px repeat-x;
+}
+.landed-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--dash-h);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 90px),
+    linear-gradient(180deg, color-mix(in srgb, var(--sky) 30%, #24324a), #0e1424);
+  border-top: 3px solid color-mix(in srgb, var(--sky) 60%, #fff);
+}
+
+/* Left scroll | centre (photo over ship and landmark) | right scroll, between the top bar and the ground. */
+.landed-stage {
+  position: absolute;
+  z-index: 2;
+  top: var(--top);
+  bottom: var(--dash-h);
+  left: 1rem;
+  right: 1rem;
+  display: grid;
+  grid-template-columns: minmax(200px, min(300px, 24%)) minmax(0, 1fr) minmax(240px, min(400px, 30%));
+  gap: 1.25rem;
+  padding-bottom: 6px;
+}
+.scroll { display: flex; flex-direction: column; min-height: 0; align-self: start; max-height: 100%; animation: vy-unroll 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.05) 0.3s backwards; transform-origin: 50% 0; }
+@keyframes vy-unroll { from { transform: scaleY(0.05); opacity: 0; } }
+.scroll-roller { flex: none; display: block; height: 18px; margin: 0 -10px; border-radius: 9px; background: linear-gradient(180deg, #c9a874, #f3e3bf 50%, #8d6e4a); border: 2px solid #6b4f2e; }
+.scroll-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 0.9rem 1.1rem 0.8rem;
+  background: linear-gradient(90deg, #ead7ae, #f8ecd0 15%, #f8ecd0 85%, #ead7ae);
+  color: #3b2a14;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.scroll-kicker { margin: 0 0 0.35rem; font: 700 0.68rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #9b4f2c; }
+.scroll-title { margin: 0; font: 800 1.18rem/1.25 Georgia, "Times New Roman", serif; color: #2b1a08; }
+.scroll-org { margin: 0.3rem 0 0; display: flex; align-items: center; gap: 0.5rem; font: 600 0.95rem/1.3 Georgia, serif; }
+.scroll-logo { flex: none; height: 34px; width: auto; max-width: 110px; object-fit: contain; }
+.scroll-dates { margin: 0.15rem 0 0; font: 0.85rem/1.3 Georgia, serif; color: #6b4f2e; font-style: italic; }
+.scroll-heading { margin: 0.85rem 0 0.4rem; padding-top: 0.5rem; border-top: 1px dashed #b98c5a; font: 700 0.7rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #9b4f2c; }
+.scroll-right .scroll-heading:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.scroll-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.scroll-skills li { padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid #b98c5a; background: rgba(255, 255, 255, 0.55); font: 0.86rem/1.25 Georgia, serif; color: #3b1f06; }
+.scroll-learned { margin: 0; font: italic 0.92rem/1.45 Georgia, serif; }
+.scroll-bullets { margin: 0; padding-left: 1.1rem; font: 0.95rem/1.45 Georgia, "Times New Roman", serif; }
+.scroll-bullets li { margin: 0 0 0.6rem; }
+.scroll-bullets li::marker { color: #9b4f2c; }
+.scroll-bullets strong { color: #7a2e0e; }
+
+.landed-center { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.6rem; }
+/* Every photo shows at once: one row, sharing the space above the ship and landmark. */
+.landed-photos { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; gap: 0.6rem; justify-content: center; align-items: stretch; animation: vy-pop 0.6s 0.6s backwards; }
+.landed-photo { margin: 0; min-width: 0; min-height: 0; flex: 0 1 auto; max-width: calc((100% - (var(--n) - 1) * 0.6rem) / var(--n)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.landed-photo-frame {
+  min-height: 0;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(79, 240, 255, 0.7);
+  background: rgba(6, 12, 28, 0.55);
+  box-shadow: 0 0 20px rgba(79, 240, 255, 0.3);
+  display: flex;
+}
+.landed-photo-frame img { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 6px; }
+.landed-photo figcaption { margin-top: 0.3rem; max-width: 100%; font-size: 0.72rem; line-height: 1.3; color: #e9fbff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); text-align: center; }
+/* A single photo gets the whole space: it grows to fill the height, and the landmark steps down a little. */
+.landed-photos.one .landed-photo { max-width: 100%; height: 100%; }
+.landed-photos.one .landed-photo-frame { flex: 1 1 auto; height: 100%; }
+.landed-photos.one .landed-photo-frame img { height: 100%; width: auto; }
+.landed-photos.one figcaption { font-size: 0.8rem; }
+.landed-center:has(.landed-photos.one) .landed-scene { height: min(150px, 19vh); }
+.landed-photo-frame { cursor: zoom-in; }
+/* Rendered into <body> so it sits above the console and Robot Bobby. */
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1rem 1rem;
+  background: rgba(2, 4, 14, 0.85);
+  backdrop-filter: blur(4px);
+  animation: vy-fadein 0.25s ease;
+}
+.photo-lightbox figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.photo-lightbox img { max-width: min(1100px, 100%); max-height: calc(100vh - 8rem); object-fit: contain; border-radius: 10px; box-shadow: 0 0 40px rgba(79, 240, 255, 0.35); }
+.photo-lightbox figcaption { color: #e9fbff; font-size: 0.9rem; text-align: center; max-width: 60ch; }
+.photo-lightbox-close { position: absolute; top: 0.6rem; right: 0.75rem; }
+.landed-photo-caption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* The ship parked beside the landmark, standing on the ground line. */
+.landed-scene { position: relative; flex: none; width: 100%; margin-top: 1.9rem; height: min(240px, 30vh); display: flex; align-items: flex-end; justify-content: center; }
+.landed-landmark { height: 100%; aspect-ratio: 4 / 3; max-width: 66%; position: relative; }
+.landed-landmark .landmark figcaption { top: -1.9rem; bottom: auto; }
+.landed-ship { position: relative; flex: none; width: min(170px, 28%); margin-right: -10px; animation: vy-settle 1.2s ease-out backwards; }
+.landed-ship .ship { display: block; width: 100%; height: auto; }
+@keyframes vy-settle { from { transform: translateY(-40px); } 70% { transform: translateY(3px); } }
+.landed-astronaut { position: relative; flex: none; margin-right: 6px; }
+.landed-astronaut .astronaut { display: block; }
+.ship-smoke circle { animation: vy-puff 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes vy-puff { from { transform: translateY(20px) scale(0.6); opacity: 0; } 30% { opacity: 0.7; } to { transform: translateY(-30px) scale(1.4); opacity: 0; } }
+.landmark { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; }
+.landmark svg { height: 100%; width: auto; max-width: 100%; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 14px rgba(79, 240, 255, 0.35)); }
+.landmark figcaption {
+  position: absolute;
+  bottom: -2.2rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(6, 12, 28, 0.75);
+  border: 1px solid rgba(79, 240, 255, 0.45);
+  font-size: 0.78rem;
+  color: #bff6ff;
+  white-space: nowrap;
+}
+.landmark-spark { animation: vy-blink 0.8s steps(2) infinite; }
+
+/* ===== Robot Bobby in the corner, and his chat ===== */
+.corner-guide { position: absolute; z-index: 30; right: 0.75rem; bottom: 0.5rem; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+.corner-robot {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 14px rgba(79, 240, 255, 0.45));
+  transition: transform 0.2s;
+}
+.corner-robot:hover { transform: translateY(-3px) scale(1.04); }
+.corner-robot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 12px; }
+.corner-robot .robot { display: block; width: 150px; height: 150px; }
+.corner-level {
+  position: absolute;
+  right: 4px;
+  top: 6px;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #a855f7);
+  color: #fff;
+  font: 700 0.62rem/1.2 ui-monospace, Menlo, monospace;
+}
+.corner-bubble {
+  position: relative;
+  max-width: min(240px, calc(100vw - 2rem));
+  margin: 0 0.5rem -6px 0;
+  text-align: left;
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.corner-bubble-reply { display: block; margin-top: 0.3rem; font-size: 0.72rem; font-weight: 700; color: var(--vy-pink); letter-spacing: 0.04em; }
+.corner-chat {
+  width: min(340px, calc(100vw - 1.5rem));
+  height: min(400px, calc(100vh - var(--top) - 170px));
+  margin-bottom: 4px;
+  pointer-events: auto;
+  /* The book's chat, re-skinned as a hologram via its colour variables. */
+  --ink: #e9fbff;
+  --ink-soft: #9fdfff;
+  --paper: rgba(79, 240, 255, 0.08);
+  --paper-edge: rgba(79, 240, 255, 0.45);
+  --leather: #7c3aed;
+}
+.corner-chat .guide-chat {
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: none;
+  background: rgba(6, 12, 28, 0.94);
+  color: var(--ink);
+  border: 1px solid rgba(79, 240, 255, 0.55);
+  box-shadow: 0 0 30px rgba(79, 240, 255, 0.3), 0 20px 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.corner-chat .guide-chat-head { padding: 0.5rem 0.6rem; gap: 0.5rem; }
+.corner-chat .guide-chat-head strong { font-size: 0.9rem; }
+.corner-chat .guide-chat-head span { font-size: 0.66rem; }
+.corner-chat .guide-chat-msg { font-size: 0.86rem; }
+.corner-chat .guide-chat-form textarea { background: rgba(4, 10, 26, 0.85); color: var(--ink); }
+.corner-chat .guide-chat-suggestions button { color: #d9fbff; border-color: rgba(79, 240, 255, 0.4); background: transparent; font-size: 0.78rem; }
+.corner-chat .guide-chat-suggestions button:hover { background: rgba(79, 240, 255, 0.12); }
+.corner-chat .guide-chat-notice { color: #ffb4c8; }
+.corner-chat .guide-chat-msg.user { background: linear-gradient(90deg, #7c3aed, #c026d3); color: #fff; }
+.corner-chat .guide-chat-form button { background: linear-gradient(90deg, #22d3ee, #a855f7); color: #fff; }
+.robot-jet { animation: vy-flame 0.15s linear infinite alternate; transform-box: fill-box; transform-origin: top center; }
+.robot-aura { animation: vy-aura 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes vy-aura { 50% { transform: scale(1.06); opacity: 0.7; } }
+.robot-visor { animation: vy-blink 2.6s steps(2) infinite; }
+
+/* ===== Overlays ===== */
+.vy-map .map-overlay { z-index: 40; }
+.vy-ask {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(2, 4, 14, 0.6);
+  backdrop-filter: blur(4px);
+}
+.vy-ask-panel {
+  width: min(560px, 100%);
+  max-height: calc(100% - 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(14, 30, 60, 0.95), rgba(6, 12, 28, 0.97));
+  border: 1px solid rgba(79, 240, 255, 0.55);
+  box-shadow: 0 0 40px rgba(79, 240, 255, 0.3);
+  user-select: text;
+}
+/* The book's chat and finder, re-skinned as holograms via their colour variables. */
+.vy-ask-panel {
+  --ink: #e9fbff;
+  --ink-soft: #9fdfff;
+  --paper: rgba(79, 240, 255, 0.08);
+  --paper-edge: rgba(79, 240, 255, 0.35);
+  --leather: #7c3aed;
+}
+.vy-ask-panel .guide-chat,
+.vy-ask-panel .guide-chat-form textarea,
+.vy-ask-panel .finder-row input,
+.vy-ask-panel .finder-matches button { background: rgba(4, 10, 26, 0.85); color: var(--ink); }
+.vy-ask-panel .finder-matches button:hover { background: rgba(79, 240, 255, 0.12); }
+.vy-ask-panel .guide-chat-suggestions button { color: #d9fbff; border-color: rgba(79, 240, 255, 0.4); }
+.vy-ask-panel .guide-chat-suggestions button:hover { background: rgba(79, 240, 255, 0.12); }
+.vy-ask-panel .guide-chat-notice { color: #ffb4c8; }
+.vy-ask-panel .guide-chat-msg.user { background: linear-gradient(90deg, #7c3aed, #c026d3); color: #fff; }
+.vy-ask-panel .guide-chat-form button,
+.vy-ask-panel .finder-row button { background: linear-gradient(90deg, #22d3ee, #a855f7); color: #fff; }
+.vy-ask-panel .finder-form label { color: #bff6ff; }
+.vy-ask-panel .guide-chat { position: static; width: 100%; max-width: none; min-height: 0; flex: 1; transform: none; }
+.vy-ask-panel .finder { margin: 0; }
+
+.vy-future {
+  position: relative;
+  width: min(600px, 100%);
+  max-height: calc(100% - 1rem);
+  overflow: auto;
+  padding: 1.4rem 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(14, 30, 60, 0.96), rgba(6, 12, 28, 0.98));
+  border: 1px solid rgba(79, 240, 255, 0.55);
+  box-shadow: 0 0 40px rgba(79, 240, 255, 0.3);
+  user-select: text;
+}
+.vy-future h2 { margin: 0.4rem 0 0.6rem; font-size: 1.5rem; text-shadow: 0 0 12px rgba(79, 240, 255, 0.6); }
+.vy-future p { margin: 0 0 0.7rem; line-height: 1.55; color: #d6f4ff; }
+.vy-future-goals { margin: 0 0 0.8rem; padding-left: 1.2rem; color: #e9fbff; }
+.vy-future-goals li { margin: 0.25rem 0; }
+.vy-future-goals li::marker { color: var(--vy-pink); }
+.vy-future-closing { font-style: italic; }
+.vy-future-contacts { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.vy-future-contacts a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid rgba(79, 240, 255, 0.5); color: #bff6ff; text-decoration: none; }
+.vy-future-contacts a:hover { background: rgba(79, 240, 255, 0.15); }
+.vy-future-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+@keyframes vy-bubble-out { to { opacity: 0; visibility: hidden; } }
+
+/* ===== Phones ===== */
+@media (max-width: 720px) {
+  .voyage { --dash-w: 100vw; --dash-h: 190px; --top: 48px; }
+  .vy-console-buttons .vy-btn { flex-direction: column; gap: 0.2rem; padding: 0.4rem 0.45rem; font-size: 0.62rem; max-width: 74px; text-align: center; line-height: 1.1; }
+  .vy-console-buttons .vy-btn { left: calc(50% + cos(var(--a)) * var(--dash-w) * 0.38); bottom: calc(sin(var(--a)) * 128px + 4px); }
+  .vy-readout { width: 52%; bottom: 0.5rem; }
+  .vy-readout strong { font-size: 0.82rem; }
+  .vy-readout span { font-size: 0.64rem; }
+  .cockpit-window { left: 3%; right: 3%; }
+  /* On a phone the robot stands just above the dashboard. */
+  .corner-guide { bottom: calc(var(--dash-h) - 6px); right: 0.25rem; }
+  .corner-robot .robot { width: 72px; height: 72px; }
+  .corner-bubble { font-size: 0.8rem; max-width: calc(100vw - 2rem); animation: vy-pop 0.5s ease backwards, vy-bubble-out 0.6s ease 8s forwards; }
+  .corner-chat { height: min(380px, calc(100vh - var(--dash-h) - var(--top) - 100px)); }
+  /* The two scrolls and the photo stack; the column scrolls if it's long. */
+  .landed-stage { display: flex; flex-direction: column; gap: 0.9rem; overflow-y: auto; left: 0.6rem; right: 0.6rem; padding: 0.4rem 0 90px; }
+  .landed-stage .scroll { max-height: none; flex: none; }
+  .landed-stage .scroll-body { overflow: visible; }
+  .landed-center { order: 2; flex: none; }
+  .scroll-right { order: 3; }
+  .landed-photos { flex: none; flex-wrap: wrap; }
+  .landed-photo { max-width: calc(50% - 0.3rem); }
+  .landed-photos.one .landed-photo { max-width: 100%; height: auto; }
+  .landed-photos.one .landed-photo-frame img { height: auto; max-height: 40vh; }
+  .landed-photo-frame img { max-height: 28vh; }
+  .landed-scene { height: 150px; }
+  .scroll-body { padding: 0.8rem; }
+  .scroll-bullets { font-size: 0.9rem; }
+  .vy-skip { bottom: 0.75rem; left: 0.75rem; }
+  .launchpad-hint { white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voyage *,
+  .voyage *::before,
+  .voyage *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Credit lines for photos that aren't the owner's (e.g. Wikimedia Commons). */
+.voyage .credit { display: block; font-size: 0.62rem; opacity: 0.75; }
+.voyage .credit a, .photo-lightbox .credit a { color: inherit; }
+.photo-lightbox .credit { display: block; font-size: 0.75rem; opacity: 0.8; }

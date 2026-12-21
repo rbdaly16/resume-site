@@ -1,0 +1,444 @@
+/* The museum: a full-screen 3D scene with a few HTML panels over it. */
+.museum {
+  --m-navy: #14213a;
+  --m-gold: #e8c77a;
+  --m-paper: #fbf8f1;
+  --m-ink: #1b1a17;
+  --card-w: min(400px, 38vw);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e9e1d2;
+  color: var(--m-ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.museum .topbar { background: rgba(20, 33, 58, 0.88); backdrop-filter: blur(6px); }
+.museum-name { color: var(--m-gold); font: 700 0.95rem/1 Georgia, "Times New Roman", serif; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.museum-stage { position: absolute; inset: 48px 0 0 0; cursor: var(--museum-cursor, grab); }
+.museum-stage.is-dragging, .museum-stage.is-dragging * { cursor: grabbing !important; }
+.museum-canvas { touch-action: none; }
+
+.museum-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 33, 58, 0.35);
+  background: #fff;
+  color: var(--m-navy);
+  font: 600 0.84rem/1.1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.museum-btn:hover:not(:disabled) { background: #f3ead6; }
+.museum-btn:disabled { opacity: 0.45; cursor: default; }
+.museum-btn.primary { background: var(--m-navy); color: var(--m-gold); border-color: var(--m-navy); }
+.museum-btn.primary:hover { background: #1f3156; }
+.museum-btn.ghost { background: transparent; }
+.museum-btn:focus-visible, .guide-pill:focus-visible { outline: 2px solid #c2410c; outline-offset: 2px; }
+
+/* Robot Bobby's speech bubble: a chat bubble over his head. The scene moves it every frame
+   (transform) and sets --tail-x so the tail points at him; data-away is set when he's off
+   screen, and then the bubble waits at the edge with his face on it instead of a tail. */
+.museum-overlay { position: absolute; inset: 48px 0 0 0; pointer-events: none; z-index: 20; overflow: hidden; }
+.guide-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(310px, 82vw);
+  padding: 0.75rem 0.9rem 0.8rem;
+  border-radius: 18px;
+  background: #fffdf8;
+  border: 2px solid var(--m-gold);
+  box-shadow: 0 10px 30px rgba(20, 33, 58, 0.28);
+  line-height: 1.45;
+  pointer-events: auto;
+  will-change: transform;
+  overflow: visible;
+}
+.guide-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: calc(var(--tail-x, 50%) - 10px);
+  width: 18px;
+  height: 18px;
+  background: #fffdf8;
+  border-right: 2px solid var(--m-gold);
+  border-bottom: 2px solid var(--m-gold);
+  transform: rotate(45deg);
+}
+.guide-bubble:not([data-away=""])::after { display: none; }
+.guide-bubble > svg { display: none; float: left; margin: 0 0.5rem 0.2rem 0; }
+.guide-bubble:not([data-away=""]) > svg { display: block; }
+.guide-close {
+  float: right;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.25rem -0.35rem 0 0.4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 33, 58, 0.25);
+  background: #fff;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+/* Listen / Stop, beside the close button. */
+.guide-voice {
+  float: right;
+  margin: -0.25rem 0 0 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 33, 58, 0.25);
+  background: #fff;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  cursor: pointer;
+}
+.guide-stop { margin: 0 0 0.2rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6a1f; }
+.guide-line { margin: 0; font-size: 0.9rem; font-weight: 600; line-height: 1.4; }
+/* Tour buttons and Reply, along the bottom of the bubble. */
+.guide-bubble .guide-actions { margin-top: 0.6rem; gap: 0.3rem; }
+.guide-bubble .museum-btn { padding: 0.3rem 0.65rem; font-size: 0.8rem; }
+.guide-links { margin: 0.55rem 0 0; font-size: 0.86rem; }
+.guide-links ul { margin: 0; padding: 0; list-style: none; }
+.guide-links h3 { margin: 0 0 0.2rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6a1f; }
+.guide-links li + li { margin-top: 0.2rem; }
+.guide-links a { color: #c2410c; font-weight: 700; }
+.guide-finale { margin: 0.8rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+.guide-finale a { color: #c2410c; font-weight: 700; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.9rem; }
+.tour-count { font-size: 0.78rem; font-weight: 700; color: #6b6252; padding: 0 0.2rem; }
+.guide-pill {
+  position: absolute;
+  z-index: 20;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--m-gold);
+  background: var(--m-navy);
+  color: var(--m-gold);
+  font: 700 0.85rem/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(20, 33, 58, 0.3);
+}
+
+/* Replying to the guide: a text box in the bottom bar; his answer shows in his bubble. */
+.guide-reply { display: flex; gap: 0.3rem; align-items: center; margin-top: 0.6rem; }
+.guide-reply input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 33, 58, 0.3);
+  font: inherit;
+  font-size: 0.9rem;
+  background: #fff;
+}
+.guide-reply input:focus-visible { outline: 2px solid #c2410c; outline-offset: 1px; }
+.guide-asked { margin: 0 0 0.3rem; font-size: 0.8rem; color: #6b6252; font-style: italic; }
+.guide-ai-note { margin: 0.45rem 0 0; font-size: 0.68rem; color: #8b8270; }
+.guide-typing { display: flex; gap: 5px; padding: 0.35rem 0; }
+.guide-typing span { width: 7px; height: 7px; border-radius: 50%; background: #6b6252; animation: guide-typing 1s ease-in-out infinite; }
+.guide-typing span:nth-child(2) { animation-delay: 0.15s; }
+.guide-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+/* The reading card: a panel down the right side. */
+.reading-card {
+  position: absolute;
+  z-index: 15;
+  top: calc(48px + 0.75rem);
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: var(--card-w);
+  overflow-y: auto;
+  padding: 1.1rem 1.2rem 1.4rem;
+  border-radius: 14px;
+  background: var(--m-paper);
+  border-top: 6px solid var(--m-gold);
+  box-shadow: 0 18px 50px rgba(20, 33, 58, 0.3);
+  line-height: 1.45;
+}
+.museum-flat .reading-card { position: static; width: auto; max-width: 760px; margin: 0 auto 1.25rem; overflow: visible; }
+.reading-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.4rem -0.5rem 0 0.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 33, 58, 0.25);
+  background: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.card-kicker { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6252; display: flex; align-items: center; gap: 0.4rem; }
+.card-num { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #c2410c; color: #fff; font-size: 0.75rem; }
+.reading-card h2 { margin: 0.4rem 0 0.35rem; font: 700 1.35rem/1.2 Georgia, "Times New Roman", serif; }
+.card-org { display: flex; align-items: center; gap: 0.55rem; margin: 0; font-weight: 600; }
+.card-org img { width: 40px; height: 40px; object-fit: contain; }
+.card-dates { margin: 0.25rem 0 0; font-size: 0.86rem; color: #6b6252; }
+.reading-card h3 { margin: 1.05rem 0 0.4rem; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6a1f; }
+.card-skills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.card-skills li { padding: 0.25rem 0.6rem; border-radius: 999px; background: #efe6cf; font-size: 0.8rem; font-weight: 700; }
+.card-bullets { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.card-bullets li + li { margin-top: 0.45rem; }
+.card-learned { margin: 0; font: italic 0.95rem/1.5 Georgia, serif; }
+.card-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.6rem; margin-top: 1rem; }
+.card-photos figure { margin: 0; }
+.card-photos button { display: block; width: 100%; padding: 0; border: 4px solid #2a1d12; border-radius: 4px; background: #2a1d12; cursor: zoom-in; }
+.card-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-photos figcaption { margin-top: 0.3rem; font-size: 0.74rem; line-height: 1.3; color: #4a4336; }
+.credit { display: block; font-size: 0.68rem; color: #8a7f6a; }
+.credit a { color: inherit; }
+
+.museum-lightbox { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 3.5rem 1rem 1rem; background: rgba(10, 14, 24, 0.88); }
+.museum-lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; max-width: 100%; }
+.museum-lightbox img { max-width: min(1100px, 100%); max-height: calc(100vh - 9rem); object-fit: contain; border: 6px solid #2a1d12; }
+.museum-lightbox figcaption { color: #f6f1e6; text-align: center; font-size: 0.9rem; }
+.museum-lightbox .credit { color: #c9bfa9; font-size: 0.78rem; }
+.museum-lightbox-close { position: absolute; top: 0.75rem; right: 0.75rem; }
+
+.museum-hint {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  top: calc(48px + 0.8rem);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(20, 33, 58, 0.85);
+  color: #f6f1e6;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.joystick {
+  position: absolute;
+  z-index: 18;
+  left: 1.1rem;
+  bottom: 1.1rem;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(20, 33, 58, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.joystick-knob { width: 52px; height: 52px; border-radius: 50%; background: rgba(20, 33, 58, 0.85); border: 2px solid var(--m-gold); pointer-events: none; }
+
+/* Without WebGL: a plain page of cards. */
+.museum-flat { position: static; min-height: 100vh; overflow: auto; padding: 4rem 1rem 2rem; }
+.flat-head { text-align: center; margin-bottom: 1.5rem; }
+.flat-head h1 { font: 700 2rem/1.2 Georgia, serif; margin: 0 0 0.4rem; }
+
+/* Phones: the guide's bubble becomes a sheet along the bottom. */
+@media (max-width: 760px) {
+  .reading-card { width: auto; }
+  .guide-bubble { width: min(300px, 86vw); }
+  .guide-line { font-size: 0.86rem; }
+  .guide-actions .museum-btn { padding: 0.32rem 0.6rem; font-size: 0.76rem; }
+  .museum-hint { top: auto; bottom: 9rem; white-space: normal; text-align: center; width: max-content; max-width: 90vw; }
+  .museum.has-bubble .museum-hint { display: none; }
+  .museum-name { display: none; }
+}
+
+/* Full screen: the view is locked onto a display; this button (or Esc, or walking) leaves. */
+.museum-full-bar {
+  position: absolute;
+  z-index: 22;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+}
+.museum-exit-full { box-shadow: 0 8px 24px rgba(20, 33, 58, 0.3); white-space: nowrap; }
+.museum-exit-full kbd { margin-left: 0.4em; padding: 0 0.3em; border: 1px solid currentColor; border-radius: 4px; font-size: 0.75em; opacity: 0.7; }
+.card-projects { margin: 0; padding-left: 1.1rem; }
+.card-projects a { color: #c2410c; font-weight: 700; }
+.card-chart { display: block; width: 100%; max-width: 560px; margin-top: 1rem; border-radius: 6px; }
+
+/* Keyboard shortcut letters on the guide's buttons. */
+.guide-bubble kbd {
+  display: inline-block;
+  min-width: 1.1em;
+  margin-left: 0.3em;
+  padding: 0 0.3em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: 700 0.7em/1.4 system-ui, sans-serif;
+  text-align: center;
+  opacity: 0.7;
+}
+@media (pointer: coarse) { .guide-bubble kbd { display: none; } }
+
+/* Skills gained: a progress bar across the top that fills as each stop's skills fly in. */
+.museum-skills-bar {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(320px, calc(100vw - 660px), 580px);
+  z-index: 60;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "label count end" "track track track";
+  align-items: center;
+  row-gap: 4px;
+  column-gap: 0.6rem;
+  padding: 0.3rem 0.9rem 0.4rem;
+  border-radius: 12px;
+  background: rgba(20, 16, 10, 0.72);
+  color: #f3e7c9;
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.museum-skills-bar.is-hidden { opacity: 0; }
+.msb-label, .msb-end { font-weight: 700; white-space: nowrap; }
+.msb-label { grid-area: label; }
+.msb-end { grid-area: end; color: #c9b98f; }
+.museum-skills-bar.is-done .msb-end { color: #f0c75e; }
+.msb-count { grid-area: count; justify-self: center; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.msb-track {
+  grid-area: track;
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.msb-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b8862b, #f0c75e);
+  transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.msb-flash {
+  position: absolute;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 190, 0.95), rgba(255, 220, 120, 0) 70%);
+  animation: msb-flash 0.8s ease-out forwards;
+}
+@keyframes msb-flash {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+.museum-flyers { position: fixed; inset: 0; z-index: 14; pointer-events: none; }
+.skill-flyer {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: #f6ecd2;
+  color: #3b2c14;
+  border: 1px solid #c9a24a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  animation-name: skill-fly;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  animation-fill-mode: both;
+}
+@keyframes skill-fly {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  12% { transform: translate(-50%, calc(-50% - 14px)) scale(1.08); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.35); opacity: 0.2; }
+}
+@media (max-width: 900px) {
+  .museum-skills-bar { top: calc(48px + 0.5rem); left: auto; right: 0.6rem; transform: none; width: calc(100vw - 400px); }
+}
+@media (max-width: 760px) {
+  .museum-skills-bar { left: 50%; right: auto; transform: translateX(-50%); width: 92vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .msb-fill { transition: none; }
+}
+
+/* Street View-style arrows: a ring lying "on the floor" at the bottom of the screen. */
+.museum-steps {
+  position: absolute;
+  z-index: 16;
+  left: 50%;
+  bottom: 0.4rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.museum-steps.is-hidden { opacity: 0; }
+.museum-steps.is-hidden .msa-arrow { pointer-events: none; }
+.msa-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-bottom: -70px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.05) 40%, rgba(15, 23, 42, 0.22) 72%, rgba(15, 23, 42, 0) 73%);
+  transform: perspective(420px) rotateX(62deg);
+}
+.msa-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70px;
+  height: 54px;
+  margin: -27px 0 0 -35px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: rotate(var(--a, 0rad)) translateY(-76px);
+}
+.msa-arrow svg { width: 100%; height: 100%; overflow: visible; }
+.msa-arrow path {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: rgba(15, 23, 42, 0.55);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+  transition: fill 0.15s;
+}
+.msa-arrow:hover path, .msa-arrow:focus-visible path { fill: #f0c75e; }
+.msa-arrow:focus-visible { outline: none; }
+.msa-caption {
+  margin: 0;
+  min-height: 1.2em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  position: relative;
+  z-index: 1;
+}

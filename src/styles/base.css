@@ -1,0 +1,90 @@
+/* Design tokens and shared building blocks. Views add their own CSS next to their components. */
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #1c232c;
+  --border: #262d36;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #5b9dff;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --radius: 12px;
+  --max: 860px;
+  --header-h: 60px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; }
+
+.muted { color: var(--muted); }
+.page-center { max-width: var(--max); margin: 0 auto; padding: 6rem 1.25rem; text-align: center; }
+
+/* Header + view switcher */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.brand { font-weight: 700; color: var(--text); letter-spacing: 0.02em; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.view-switcher { display: flex; gap: 0.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem; }
+.view-switcher button {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.9rem; white-space: nowrap;
+}
+.view-switcher button:hover { color: var(--text); }
+.view-switcher button.active { background: var(--accent-soft); color: var(--text); }
+
+/* Buttons and cards */
+.button {
+  display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  background: var(--accent); color: #0d1117; font-weight: 600; border: 1px solid var(--accent);
+}
+.button:hover { text-decoration: none; filter: brightness(1.1); }
+.button.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.button.ghost:hover { border-color: var(--accent); }
+.button:disabled { opacity: 0.4; cursor: default; filter: none; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.25rem 1.5rem; margin-bottom: 1rem; transition: border-color 0.2s;
+}
+.card:hover { border-color: #3a4450; }
+
+.pill {
+  display: inline-block; white-space: nowrap; font-size: 0.85rem; color: var(--accent);
+  background: var(--accent-soft); padding: 0.15rem 0.6rem; border-radius: 999px;
+}
+
+.section-label {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin: 0 0 0.75rem;
+}
+
+/* Directory */
+.directory { max-width: var(--max); margin: 0 auto; padding: 4rem 1.25rem; }
+.directory-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.directory-card { display: flex; flex-direction: column; color: var(--text); }
+.directory-card:hover { text-decoration: none; border-color: var(--accent); }
+
+@media (max-width: 600px) {
+  .nav { height: auto; padding: 0.6rem 1rem; flex-direction: column; gap: 0.5rem; }
+  :root { --header-h: 96px; }
+  .view-switcher button { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+}
+
+@media print {
+  :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --border: #ccc; color-scheme: light; }
+  .site-header { display: none; }
+}

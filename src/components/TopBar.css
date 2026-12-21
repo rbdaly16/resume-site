@@ -1,0 +1,60 @@
+.topbar {
+  position: absolute;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  pointer-events: none;
+}
+.topbar-left,
+.topbar-right { display: flex; align-items: center; gap: 0.45rem; pointer-events: auto; min-width: 0; }
+.topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  font: 600 0.82rem/1 "Inter", system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.topbar-dark .topbar-btn { color: #e8e4da; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.22); }
+.topbar-dark .topbar-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.topbar-neon .topbar-btn { color: #d9fbff; background: rgba(6, 12, 28, 0.7); border: 1px solid rgba(79, 240, 255, 0.5); backdrop-filter: blur(6px); }
+.topbar-neon .topbar-btn:hover { background: rgba(79, 240, 255, 0.18); box-shadow: 0 0 12px rgba(79, 240, 255, 0.45); }
+.topbar-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.topbar-contact { position: relative; }
+.topbar-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 250px;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border-radius: 12px;
+  background: #151a24;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+.topbar-neon .topbar-menu { background: rgba(8, 16, 36, 0.96); border-color: rgba(79, 240, 255, 0.45); }
+.topbar-menu a { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.6rem; border-radius: 8px; color: #e9eef5; text-decoration: none; }
+.topbar-menu a:hover,
+.topbar-menu a:focus-visible { background: rgba(255, 255, 255, 0.08); outline: none; }
+.topbar-menu-icon { display: inline-flex; color: #9fdfff; }
+.topbar-menu-label { display: block; font-weight: 600; font-size: 0.88rem; }
+.topbar-menu-desc { display: block; font-size: 0.74rem; color: #9aa6b8; }
+
+@media (max-width: 420px) {
+  .topbar { padding: 0 0.5rem; }
+  .topbar-btn { padding: 0.4rem 0.6rem; font-size: 0.76rem; }
+}

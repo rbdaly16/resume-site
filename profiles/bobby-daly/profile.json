@@ -1,0 +1,910 @@
+{
+  "handle": "bobby-daly",
+  "name": "Robert B. Daly, Jr.",
+  "preferredName": "Bobby Daly",
+  "headline": "MBA Candidate, Yale School of Management · Data, Automation & Applied AI",
+  "location": "New Haven, CT",
+  "tagline": "Builds AI and automation tools, and teaches people to use them, across energy, education and public policy",
+  "summary": "MBA candidate at the Yale School of Management with a physics background who builds AI and automation tools and teaches people to use them: multi-agent systems in Python, automated grid analytics at Entergy, statewide data reporting for Connecticut, and data-driven teaching with Teach For America.",
+  "email": "r.daly@yale.edu",
+  "resumePdf": "media/Daly_Resume.pdf",
+  "resumePreview": "media/resume-preview.jpg",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/robert-daly3"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/rbdaly16"
+    }
+  ],
+  "theme": {
+    "accent": "#5b9dff"
+  },
+  "entries": [
+    {
+      "id": "yale-school-of-management-master-of-business-adm",
+      "kind": "education",
+      "title": "Master of Business Administration (MBA)",
+      "org": "Yale School of Management",
+      "logo": "media/logos/yale-som.svg",
+      "location": {
+        "label": "New Haven, CT",
+        "lat": 41.3083,
+        "lng": -72.9279
+      },
+      "start": "2026",
+      "end": "2028",
+      "endLabel": "Expected",
+      "bullets": [
+        {
+          "id": "yale-school-of-management-master-of-business-adm-b1",
+          "text": "Golub Capital Nonprofit Board Fellow, Energy Club, Economic Development Club Lead, Community Member of Connecticut Energy Efficiency Board Equity Working Group",
+          "skills": [
+            "Nonprofit Governance",
+            "Energy Policy",
+            "Club Leadership"
+          ],
+          "story": {
+            "situation": "As an MBA candidate at Yale School of Management, with an expected graduation in 2028, I wanted to make my time in New Haven about more than coursework. I got involved in several roles both on campus and in the wider community.",
+            "problem": "My goal was to build practical experience in nonprofit governance, energy, and economic development alongside my MBA studies. I also wanted to contribute to conversations happening beyond the classroom.",
+            "action": "I serve as a Golub Capital Nonprofit Board Fellow, I'm a member of the Energy Club, and I lead the Economic Development Club. Outside of Yale, I'm a community member of the Connecticut Energy Efficiency Board's Equity Working Group.",
+            "result": "These roles give me a direct connection between what I'm learning at SOM and real work in nonprofit leadership, energy, and economic development. They also let me take part in equity-focused energy efficiency discussions in Connecticut.",
+            "generatedFrom": "oeogbj",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "Community development needs both the business toolkit and the people who live with the results, and the best ideas come when those two sit at the same table.",
+      "media": [
+        {
+          "id": "landmark-harkness",
+          "type": "image",
+          "src": "media/landmarks/harkness.jpg",
+          "caption": "Harkness Tower, Yale",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harkness_Tower_in_full.jpg"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "gothic-tower",
+          "label": "Harkness Tower, Yale"
+        },
+        "sky": "#6d7fb8",
+        "bridge": "Next, I want to work in renewable energy policy, using data to find the clean energy policies that work and can scale.",
+        "projectsLabel": "Entrepreneurial Experience",
+        "projects": [
+          {
+            "title": "Wedding Town",
+            "url": "https://meghna-bobby-wedding.onrender.com",
+            "note": "An interactive wedding-planning website world, built with AI"
+          },
+          {
+            "title": "Roaming Ru",
+            "url": "https://roamingru.com",
+            "note": "A children's book and its website"
+          }
+        ],
+        "funFact": "New Haven is where the Farmington Canal Trail begins, a greenway that runs from downtown all the way up to the Massachusetts line and on toward Northampton. Time to get a good bike!"
+      }
+    },
+    {
+      "id": "college-of-the-holy-cross-bachelor-of-arts-physi",
+      "kind": "education",
+      "title": "Bachelor of Arts, Physics",
+      "org": "College of the Holy Cross",
+      "logo": "media/logos/holy-cross.svg",
+      "location": {
+        "label": "Worcester, MA",
+        "lat": 42.2626,
+        "lng": -71.8023
+      },
+      "start": "2012",
+      "end": "2016",
+      "bullets": [
+        {
+          "id": "college-of-the-holy-cross-bachelor-of-arts-physi-b2",
+          "text": "Physics Head Tutor: managed 5 tutors and led 6 hours of tutoring per week",
+          "skills": [
+            "Tutoring",
+            "Teaching",
+            "Leadership"
+          ]
+        },
+        {
+          "id": "college-of-the-holy-cross-bachelor-of-arts-physi-b1",
+          "text": "Physics National Honor Society, Community Development Club Lead, Soccer Club",
+          "skills": [
+            "Physics",
+            "Quantitative Reasoning",
+            "Leadership",
+            "Teamwork"
+          ],
+          "story": {
+            "situation": "From 2012 to 2016, I studied for my Bachelor of Arts in Physics at the College of the Holy Cross in Worcester, Massachusetts.",
+            "problem": "My goal was to do well in a demanding physics program while also being an active part of campus life outside the classroom.",
+            "action": "I focused on my coursework in physics, earned membership in the Physics National Honor Society and served as Physics Head Tutor, helping other students through the material. Outside of class, I served as a lead in the Community Development Club and played on the Soccer Club.",
+            "result": "I left with a physics degree along with real experience teaching, leading and working alongside others in my campus community.",
+            "generatedFrom": "1dpdq7q",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "Physics taught me to break a hard problem into pieces I can test, and leading the Community Development Club showed me the same habit works on a community's problems too.",
+      "media": [
+        {
+          "id": "holy-cross-laser-before-after",
+          "type": "image",
+          "src": "media/holy-cross-laser-before-after.jpg",
+          "caption": "Before and after: a new feedback circuit held the laser's frequency much steadier. Research poster with Prof. Timothy Roach.",
+          "full": "media/holy-cross-laser-poster.jpg"
+        },
+        {
+          "id": "holy-cross-baseball-article",
+          "type": "article",
+          "src": "https://magazine.holycross.edu/stories/three-holy-cross-students-hit-grand-slam-their-summer-research",
+          "caption": "Three Holy Cross Students Hit a Grand Slam With Their Summer Research",
+          "summary": "Holy Cross Magazine story on three students, including Robert Daly '16, who spent a summer studying the physics of baseball in Professor Matthew Koss's lab, funded by Holy Cross and the Massachusetts Space Grant Consortium. They ran a \"Newton at the Ballpark\" booth at Worcester Bravehearts games at Fitton Field, with posters on bat-ball collisions, pitch rotation and Fenway Park vs. Fitton Field, plus hands-on demos for local children."
+        },
+        {
+          "id": "landmark-holy-cross",
+          "type": "image",
+          "src": "media/landmarks/holy-cross.jpg",
+          "caption": "Fenwick Hall, College of the Holy Cross",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fenwick_DSC_1272.jpg",
+          "credit": "GuardianH"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "twin-towers",
+          "label": "Fenwick Hall, College of the Holy Cross"
+        },
+        "sky": "#e9a66b",
+        "bridge": "Breaking problems into pieces got me curious about how other places solve them, so I spent a year studying abroad in Galway, Ireland.",
+        "lines": [
+          "Physics Head Tutor: managed 5 tutors and led 6 hours of tutoring per week",
+          "Leadership: Physics National Honor Society, Community Development Club Lead, Soccer Club",
+          "Conducted summer research to reduce a laser's frequency volatility"
+        ],
+        "funFact": "Before my new feedback circuit, just walking into the lab could knock the laser off its frequency. After it, the laser held steady straight through a blaring fire alarm.",
+        "funFactLead": ""
+      }
+    },
+    {
+      "id": "nui-galway-study-abroad",
+      "kind": "education",
+      "title": "Study Abroad",
+      "org": "National University of Ireland, Galway",
+      "logo": "media/logos/nui-galway.png",
+      "location": {
+        "label": "Galway, Ireland",
+        "lat": 53.2707,
+        "lng": -9.0568
+      },
+      "start": "2014",
+      "end": "2015",
+      "bullets": [
+        {
+          "id": "nui-galway-study-abroad-b1",
+          "text": "Member of the NUIG Mountaineering Club and the NUIG Futsal Club",
+          "skills": [
+            "Cross-Cultural Adaptability",
+            "Teamwork"
+          ],
+          "story": {
+            "situation": "During the 2014–2015 academic year, I studied abroad at the National University of Ireland, Galway, in Galway, Ireland.",
+            "problem": "Studying in a new country, I wanted to get involved in campus life beyond the classroom and make the most of my time at NUIG.",
+            "action": "I joined two student clubs, the NUIG Mountaineering Club and the NUIG Futsal Club, and took part as a member of both.",
+            "result": "Membership in both clubs let me take part in university life in Galway through activities I enjoyed, both outdoors with the mountaineering club and on the court with futsal.",
+            "generatedFrom": "ucb3qj",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "Living abroad showed me how quickly a club, a pitch or a mountain trail can turn strangers into a community.",
+      "media": [
+        {
+          "id": "galway-mountaineering",
+          "type": "image",
+          "src": "media/galway-mountaineering.jpg",
+          "caption": "Above the clouds on a NUIG Mountaineering Club hike"
+        },
+        {
+          "id": "galway-bodhran",
+          "type": "image",
+          "src": "media/galway-bodhran.webp",
+          "caption": "Playing the bodhrán for my Intercultural Immersion Project"
+        },
+        {
+          "id": "landmark-galway",
+          "type": "image",
+          "src": "media/landmarks/galway.jpg",
+          "caption": "Galway Cathedral",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galway_cathedral.jpg"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "dome",
+          "label": "Galway Cathedral"
+        },
+        "sky": "#8fa9c4",
+        "highlights": [
+          "Studied Electronics, Thermal Physics and Astrophysics",
+          "Completed an Intercultural Immersion Project: studied the bodhrán (Irish drum) and learned Gaelic"
+        ],
+        "skills": [
+          "Electronics",
+          "Thermal Physics",
+          "Astrophysics",
+          "Bodhrán",
+          "Irish Gaelic"
+        ],
+        "bridge": "Seeing how educational it was to learn a new culture inspired me to join the Peace Corps in Uganda after graduation.",
+        "funFact": "The Irish bodhrán is a single drum with a single skin, yet it sings in many tones. The player presses a hand against the back of the skin, and the harder they press, the higher the note."
+      }
+    },
+    {
+      "id": "office-of-workforce-strategy-ct-government-execu",
+      "kind": "job",
+      "title": "Executive Branch Analyst to Governor Lamont's Workforce Team (Full-Time, Now Part-Time)",
+      "org": "Office of Workforce Strategy, CT Government",
+      "logo": "media/logos/connecticut.svg",
+      "location": {
+        "label": "Hartford, CT",
+        "lat": 41.7658,
+        "lng": -72.6734
+      },
+      "start": "2025",
+      "end": null,
+      "bullets": [
+        {
+          "id": "office-of-workforce-strategy-ct-government-execu-b1",
+          "text": "Build and maintain a statewide Power BI reporting system tracking outcomes across 15+ organizations, and train their staff to submit PII-secure data, giving clear visibility to guide $70M+ in grant funding",
+          "skills": [
+            "Power BI",
+            "Data Visualization",
+            "Data Privacy (PII)",
+            "Stakeholder Training"
+          ],
+          "story": {
+            "situation": "I'm an Executive Branch Analyst on Governor Lamont's workforce team at Connecticut's Office of Workforce Strategy. I started full-time and now work part-time alongside my MBA at Yale. Our office works with more than 15 statewide organizations, and their outcomes inform how the state directs over $70 million in grant funding.",
+            "problem": "The goal was to give decision-makers a clear, consistent view of how these organizations were performing. That meant gathering outcome data from many different partners while protecting the personally identifiable information that came with it.",
+            "action": "I build and maintain Power BI dashboards that track outcomes across all of these organizations. I also train their staff to submit their data in a PII-secure way, so the information coming in is both usable and protected.",
+            "result": "The dashboards give the state clear visibility into outcomes across more than 15 organizations. That visibility helps guide decisions on more than $70 million in grant funding.",
+            "generatedFrom": "tsr282",
+            "updatedAt": "2026-12-18"
+          }
+        },
+        {
+          "id": "office-of-workforce-strategy-ct-government-execu-b2",
+          "text": "Drafted and presented bylaws for the 18-member Connecticut Clean Economy Council under Public Act 25-125 and managed ICF's research for the state's fossil-fuel worker transition plan covering 35,000+ jobs across 10 industries",
+          "skills": [
+            "Policy Writing",
+            "Public Presenting",
+            "Vendor Management"
+          ],
+          "story": {
+            "situation": "I serve as an Executive Branch Analyst on Governor Lamont's workforce team at the Connecticut Office of Workforce Strategy, a role I started full-time and continue part-time while pursuing my MBA at Yale School of Management. Part of that work involved supporting the 18-member Connecticut Clean Economy Council, established under Public Act 25-125.",
+            "problem": "The Council needed a set of bylaws to govern how it would operate. The state was also developing a transition plan for fossil-fuel workers, which required solid research on more than 35,000 jobs across 10 industries.",
+            "action": "I drafted the Council's bylaws and presented them to its members. I also managed ICF's research for the fossil-fuel worker transition plan, keeping that work moving and aligned with what the state needed.",
+            "result": "The Council received a drafted set of bylaws to establish how it would operate. The transition plan gained a research foundation covering 35,000+ jobs across 10 industries, giving the state a clearer picture of the workers it aims to support.",
+            "generatedFrom": "girp1i",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "Public money follows clear evidence, so making data easy to submit and easy to read is a big part of getting funding to the right places.",
+      "media": [
+        {
+          "id": "governors-fellowship",
+          "type": "image",
+          "src": "media/governors-fellowship.webp",
+          "caption": "Governor's Fellowship"
+        },
+        {
+          "id": "landmark-ct-capitol",
+          "type": "image",
+          "src": "media/landmarks/ct-capitol.jpg",
+          "caption": "Connecticut State Capitol, Hartford",
+          "license": "CC BY 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Connecticut_State_Capitol_%2855617356712%29.jpg",
+          "credit": "Ajay Suresh"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "capitol",
+          "label": "Connecticut State Capitol, Hartford"
+        },
+        "sky": "#9cc3e6",
+        "bridge": "Watching evidence steer where public money goes made me want the business toolkit too, so I started my MBA at the Yale School of Management.",
+        "funFact": "Connecticut's job training programs help people step into new careers. Case in point: La Cocina de Sandra right here in New Haven. Its co-founder Sandra graduated from Havenly, a nonprofit that helps refugee and immigrant women find work."
+      }
+    },
+    {
+      "id": "entergy-data-analyst",
+      "kind": "job",
+      "title": "Data Analyst",
+      "org": "Entergy",
+      "logo": "media/logos/entergy.svg",
+      "location": {
+        "label": "New Orleans, LA",
+        "lat": 29.9511,
+        "lng": -90.0715
+      },
+      "start": "2024",
+      "end": "2025",
+      "summary": "Electric Utility Company",
+      "bullets": [
+        {
+          "id": "entergy-data-analyst-b1",
+          "text": "Built an automated tracker for 5,000 grid devices that made the business case for 1,000 new smart reclosers, showing reclosing cut sustained outages by over 25% and forecasting 373,000+ customer interruptions avoided yearly",
+          "skills": [
+            "Business Case Development",
+            "Automation",
+            "Forecasting"
+          ],
+          "story": {
+            "situation": "As a Data Analyst at Entergy, an electric utility in New Orleans, I worked on grid reliability analytics, including how our existing smart reclosers were performing across the network.",
+            "problem": "The goal was to build a business case for deploying 1,000 new smart reclosers, which meant showing clear evidence of the value our current devices were already delivering.",
+            "action": "I developed an automated tracker covering 5,000 devices so we could consistently measure how reclosing events affected outages. I then used that data to quantify the impact of reclosing and forecast the benefit of expanding the fleet.",
+            "result": "The analysis showed that reclosing cut sustained outages by over 25%, and I forecast that the new reclosers would avoid more than 373,000 customer interruptions each year. Those findings formed the business case for the 1,000 new smart reclosers.",
+            "generatedFrom": "16m5iuu",
+            "updatedAt": "2026-12-18"
+          }
+        },
+        {
+          "id": "entergy-data-analyst-b2",
+          "text": "Automated analysis of SCADA grid data to model and prioritize Self-Healing Network investments, driving a 20% increase in outage recovery reliability and showing how design choices affect outage equity",
+          "skills": [
+            "SCADA Data Analysis",
+            "Investment Prioritization",
+            "Equity Analysis"
+          ],
+          "story": {
+            "situation": "As a Data Analyst at Entergy, an electric utility based in New Orleans, I worked with SCADA grid data to help guide decisions about where the company should invest in its Self-Healing Network.",
+            "problem": "The goal was to model and prioritize Self-Healing Network investments, so the company could see which investments would do the most to improve outage recovery and understand how different design choices would affect customers across the grid.",
+            "action": "I automated the analysis of the SCADA grid data, which let me model Self-Healing Network investments and rank them by priority. I also looked at how different network design choices shaped outage outcomes, so the analysis covered equity as well as reliability.",
+            "result": "The work drove a 20% increase in outage recovery reliability. It also showed clearly how design choices affect outage equity, which gave decision-makers a fuller view of the tradeoffs behind each investment.",
+            "generatedFrom": "1n0toh6",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "Design choices on the grid decide which neighborhoods wait longest when the power goes out, so a good analysis has to look at who is affected, not just how many.",
+      "media": [
+        {
+          "id": "entergy-grid-lab",
+          "type": "image",
+          "src": "media/entergy-grid-lab.jpg",
+          "caption": "Walking through the Self-Healing Network reliability dashboard in Entergy's Grid Tech Lab"
+        },
+        {
+          "id": "landmark-entergy",
+          "type": "image",
+          "src": "media/landmarks/entergy.jpg",
+          "caption": "Entergy headquarters, New Orleans",
+          "license": "CC BY 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entergy_Corporation_%2855151940814%29.jpg",
+          "credit": "Ajay Suresh"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "substation",
+          "label": "The grid, New Orleans"
+        },
+        "sky": "#5b6fa8",
+        "bridge": "Seeing how those decisions decide who waits longest for power drew me into public policy, on Governor Lamont's workforce team in Connecticut.",
+        "chart": {
+          "kind": "recloser",
+          "title": "How a smart recloser keeps the lights on",
+          "stats": [
+            {
+              "value": "5,000",
+              "label": "reclosers tracked"
+            },
+            {
+              "value": "1,000",
+              "label": "new ones, from the business case"
+            },
+            {
+              "value": ">25%",
+              "label": "fewer sustained outages"
+            },
+            {
+              "value": "373,000+",
+              "label": "interruptions avoided a year"
+            }
+          ]
+        },
+        "funFact": "When your lights flicker in a storm, that's often a recloser doing its job: it cuts power for a split second in case a branch is on the line, then tries again. Lights back on? The branch fell clear. Still dark? It's still there."
+      }
+    },
+    {
+      "id": "flatiron-school-data-science-bootcamp",
+      "kind": "course",
+      "title": "Data Science Bootcamp (Remote)",
+      "org": "Flatiron School",
+      "logo": "media/logos/flatiron.png",
+      "location": {
+        "label": "New Orleans, LA",
+        "lat": 29.9511,
+        "lng": -90.0715
+      },
+      "start": "2023",
+      "end": "2024",
+      "bullets": [
+        {
+          "id": "flatiron-school-data-science-bootcamp-b1",
+          "text": "Built Python machine-learning projects, including a sentiment classifier for tweets and a Vision Zero Chicago crash analysis",
+          "skills": [
+            "Python",
+            "Machine Learning",
+            "NLP",
+            "Data Science"
+          ],
+          "story": {
+            "situation": "Between my time as a teacher and my next role, I enrolled in Flatiron School's Data Science Bootcamp from 2023 to 2024, attending remotely from New Orleans.",
+            "problem": "I wanted to move from teaching into data work, which meant building a data science skill set through structured training.",
+            "action": "I enrolled in the bootcamp and completed its data science program remotely from New Orleans during that transition period.",
+            "result": "The bootcamp bridged my move out of the classroom, and I went on to join Entergy as a Data Analyst.",
+            "generatedFrom": "1hyctot",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "I can learn any new tool if I practice a little every day and use it to build something real.",
+      "media": [
+        {
+          "id": "landmark-streetcar",
+          "type": "image",
+          "src": "media/landmarks/streetcar.jpg",
+          "caption": "A New Orleans streetcar",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Streetcar_in_New_Orleans%2C_USA1.jpg",
+          "credit": "Diego Delso"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "streetcar",
+          "label": "The St. Charles streetcar, New Orleans"
+        },
+        "sky": "#e58a6b",
+        "bridge": "In Uganda, I taught in a community with no electricity. In New Orleans, I taught in a community with electrical infrastructure but unreliable power, so I wanted to put my new data skills to work on the power grid, as a Data Analyst at Entergy.",
+        "projects": [
+          {
+            "title": "Vision Zero Chicago",
+            "url": "https://github.com/rbdaly16/Vision-Zero-Chicago",
+            "note": "Crash analysis for Chicago's Vision Zero traffic safety goal"
+          },
+          {
+            "title": "Twitter NLP",
+            "url": "https://github.com/rbdaly16/Twitter_NLP",
+            "note": "Natural language processing of tweets"
+          }
+        ],
+        "funFact": "Vision Zero aims to bring traffic deaths and serious injuries all the way to zero. It began in Sweden in 1997, and dozens of US cities have signed on since, Chicago included. Spotted a new bike lane lately? Thank Vision Zero."
+      }
+    },
+    {
+      "id": "teach-for-america-algebra-ii-teacher-content-lea",
+      "kind": "job",
+      "title": "Algebra II Teacher & Content Lead",
+      "org": "Teach For America New Orleans",
+      "logo": "media/logos/teach-for-america.svg",
+      "monogram": "TFA",
+      "location": {
+        "label": "New Orleans, LA",
+        "lat": 29.9511,
+        "lng": -90.0715
+      },
+      "start": "2021",
+      "end": "2023",
+      "summary": "Education Nonprofit",
+      "bullets": [
+        {
+          "id": "teach-for-america-algebra-ii-teacher-content-lea-b1",
+          "text": "Redesigned Algebra II instruction in an under-resourced high school, using performance data to find learning gaps, increasing content mastery by 65% and earning finalist position for Louisiana New Teacher of the Year",
+          "skills": [
+            "Data-Driven Instruction",
+            "Gap Analysis",
+            "Curriculum Design"
+          ],
+          "story": {
+            "situation": "From 2021 to 2023, I taught Algebra II with Teach For America at an under-resourced high school in New Orleans, where I also served as Content Lead.",
+            "problem": "My goal was to make sure my students were truly mastering Algebra II content, which meant first understanding exactly where they were falling behind.",
+            "action": "I used student performance metrics to pinpoint specific learning gaps, then redesigned my Algebra II instruction around what the data showed my students needed.",
+            "result": "Content mastery in my classes increased by 65%, and the work earned me a finalist position for Louisiana New Teacher of the Year.",
+            "generatedFrom": "1pkgfgc",
+            "updatedAt": "2026-12-18"
+          }
+        },
+        {
+          "id": "teach-for-america-algebra-ii-teacher-content-lea-b2",
+          "text": "Led network-wide training that taught 10 teachers (serving 750 students) to analyze student-level data",
+          "skills": [
+            "Professional Development",
+            "Data Coaching",
+            "Leadership"
+          ],
+          "story": {
+            "situation": "I taught Algebra II with Teach For America at an under-resourced high school in New Orleans, and I also served as Content Lead. In my own classroom, I had used performance metrics to find learning gaps and redesign how I taught.",
+            "problem": "I wanted the teachers across our network to be able to use student-level data in the same way. The goal was to help them understand where each student stood and adjust their instruction to match.",
+            "action": "I led network-wide professional development on student-level data analysis for 10 teachers. I drew on the approach I had used to identify learning gaps and redesign instruction in my own Algebra II classroom.",
+            "result": "The training gave 10 teachers, who together served 750 students, a shared approach to analyzing student data. It extended a data-driven method beyond my own classroom to students across the network.",
+            "generatedFrom": "qzd9vq",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "Data only matters when it changes what happens in the classroom the next day, so I learned to turn numbers into specific next steps for students and teachers.",
+      "media": [
+        {
+          "id": "tfa-classroom",
+          "type": "image",
+          "src": "media/tfa-classroom.jpg",
+          "caption": "Teaching Algebra II in New Orleans"
+        },
+        {
+          "id": "la-new-teacher-finalists",
+          "type": "image",
+          "src": "media/la-new-teacher-finalists.webp",
+          "caption": "Louisiana Department of Education: finalist for 2022 New Teacher of the Year (High School, Collegiate Academies)"
+        },
+        {
+          "id": "landmark-nola-cathedral",
+          "type": "image",
+          "src": "media/landmarks/nola-cathedral.jpg",
+          "caption": "St. Louis Cathedral, New Orleans",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_new_orleans.jpg",
+          "credit": "Krakers"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "spires",
+          "label": "St. Louis Cathedral, New Orleans"
+        },
+        "sky": "#c86b98",
+        "bridge": "Turning numbers into next steps for students, and seeing the positive impact, made me think bigger about what data science could do, so I took Flatiron School's Data Science bootcamp.",
+        "funFact": "Legend has it the po' boy got its name in the 1929 streetcar strike, when the Martin brothers, former streetcar conductors, handed out free sandwiches to the striking \"poor boys.\" Either way, they're delicious."
+      }
+    },
+    {
+      "id": "annkissam-project-manager",
+      "kind": "job",
+      "title": "Project Manager",
+      "org": "Annkissam",
+      "location": {
+        "label": "Boston, MA",
+        "lat": 42.3601,
+        "lng": -71.0589
+      },
+      "start": "2019",
+      "end": "2021",
+      "summary": "Medicaid Billing Software Development",
+      "bullets": [
+        {
+          "id": "annkissam-project-manager-b1",
+          "text": "Managed 5 developers iterating a new-to-market billing platform for 15 new-client rollouts across 3 states",
+          "skills": [
+            "Team Management",
+            "Agile Delivery",
+            "Client Rollouts"
+          ],
+          "story": {
+            "situation": "From 2019 to 2021, I was a Project Manager at Annkissam in Boston, working on Medicaid billing software development. We were bringing a new-to-market billing platform to clients.",
+            "problem": "Our goal was to keep improving a product that was still new while rolling it out to 15 new clients across 3 states. We needed to ship each iteration and make sure it held up for every client.",
+            "action": "I managed a team of 5 developers as they iterated on the platform. I kept their work aligned with what each rollout needed so that development and client launches could move forward together.",
+            "result": "Our team supported 15 new-client rollouts across 3 states while the platform kept evolving. That work helped carry a brand-new product into real use with clients in multiple states.",
+            "generatedFrom": "h9buh3",
+            "updatedAt": "2026-12-18"
+          }
+        },
+        {
+          "id": "annkissam-project-manager-b2",
+          "text": "Scaled the product by turning usage logs, support tickets and user interviews into HIPAA-compliant redesigns, cutting client implementation time by 30%",
+          "skills": [
+            "User Research",
+            "Product Design",
+            "HIPAA Compliance"
+          ],
+          "story": {
+            "situation": "From 2019 to 2021, I was a Project Manager at Annkissam in Boston, working on Medicaid billing software. I led a team of five developers iterating on a new-to-market billing platform as we rolled it out to 15 new clients across three states.",
+            "problem": "As we brought on more clients, the goal was to scale the product so each new rollout went more smoothly. Because we were handling Medicaid billing, every change also had to stay HIPAA-compliant.",
+            "action": "I pulled together what our users were already telling us through usage logs, support tickets and user interviews, and turned those insights into product redesigns. I made sure each redesign was built to meet HIPAA requirements.",
+            "result": "The redesigns helped the product scale and cut client implementation time by 30%, which made onboarding faster for the clients we were rolling out to.",
+            "generatedFrom": "t6m4yo",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "The best product ideas were already in our support tickets and user interviews. Listening closely beat guessing every time.",
+      "media": [
+        {
+          "id": "landmark-boston",
+          "type": "image",
+          "src": "media/landmarks/boston.jpg",
+          "caption": "The Old State House, Boston",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_State_House%2C_Washington_St%2C_Boston_%28493457%29_%2810773321993%29.jpg",
+          "credit": "Robert Linsdell"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "meeting-house",
+          "label": "Old State House, Boston"
+        },
+        "sky": "#7fb0e0",
+        "bridge": "Realizing how impactful technology was to decision-making, I wanted to return to the classroom to implement these systems in education.",
+        "chart": {
+          "kind": "stats",
+          "title": "Annkissam by the numbers",
+          "stats": [
+            {
+              "value": "5",
+              "label": "developers managed"
+            },
+            {
+              "value": "15",
+              "label": "new-client rollouts"
+            },
+            {
+              "value": "3",
+              "label": "states"
+            },
+            {
+              "value": "30%",
+              "label": "faster implementation time"
+            }
+          ]
+        },
+        "funFact": "Medical billing codes get oddly specific. Working with ICD-10 codes, I found there's one just for a follow-up visit after being burned by water-skis on fire: V91.07XD."
+      }
+    },
+    {
+      "id": "peace-corps-educator-grant-coordinator",
+      "kind": "volunteer",
+      "title": "Educator & Grant Coordinator",
+      "org": "Peace Corps Uganda",
+      "logo": "media/logos/peace-corps.svg",
+      "location": {
+        "label": "Mubende, Uganda",
+        "lat": 0.5575,
+        "lng": 31.395
+      },
+      "start": "2016",
+      "end": "2019",
+      "summary": "Federal Volunteer Program",
+      "bullets": [
+        {
+          "id": "peace-corps-educator-grant-coordinator-b1",
+          "text": "Secured a $10,000 federal grant and partnered with local leaders and residents on a 12-month build of a 5-sport complex using transplanted grass and rainwater irrigation, doubling recreation access for a rural community",
+          "skills": [
+            "Grant Writing",
+            "Community Partnership",
+            "Project Management"
+          ],
+          "story": {
+            "situation": "From 2016 to 2019, I served as an Educator and Grant Coordinator with the Peace Corps in Mubende, Uganda. Alongside my work in education, I looked for ways to support the wider rural community I was living in.",
+            "problem": "The community had limited recreation access, and the goal was to expand it. Doing that meant finding funding and building something that could work with the local environment.",
+            "action": "I secured a $10,000 federal grant and partnered with local leaders and residents on a 12-month build of a five-sport complex. We used transplanted grass and rainwater irrigation to create the facility.",
+            "result": "The complex doubled recreation access for the community. Because local leaders and residents were partners throughout the build, the project was a shared community effort and not something delivered from the outside.",
+            "generatedFrom": "gkhtso",
+            "updatedAt": "2026-12-18"
+          }
+        },
+        {
+          "id": "peace-corps-educator-grant-coordinator-b2",
+          "text": "Hosted community literacy days and used reading data to guide workshops for 20 educators serving 500+ students",
+          "skills": [
+            "Literacy Programming",
+            "Workshop Design",
+            "Teacher Training"
+          ],
+          "story": {
+            "situation": "From 2016 to 2019, I served as an Educator and Grant Coordinator with the Peace Corps in Mubende, Uganda, working alongside local schools and community members.",
+            "problem": "My goal was to strengthen literacy in the community and to support the teachers who were working with a large group of students every day.",
+            "action": "I hosted community literacy days and used reading data to shape a series of workshops for 20 educators. Grounding the workshops in that data helped me focus our time together on what the students actually needed.",
+            "result": "The workshops gave those 20 educators practical, data-informed support they could carry back into classrooms serving more than 500 students, and the literacy days brought the wider community into the work of reading.",
+            "generatedFrom": "1q5ozsw",
+            "updatedAt": "2026-12-18"
+          }
+        }
+      ],
+      "learned": "Projects last when the community owns them from day one. Building with local leaders and residents, not for them, is what kept the work going after I left.",
+      "media": [
+        {
+          "id": "uganda-literacy-day",
+          "type": "image",
+          "src": "media/uganda-literacy-day.jpg",
+          "caption": "Reading and chess at a community literacy day in Mubende"
+        },
+        {
+          "id": "uganda-field-before",
+          "type": "image",
+          "src": "media/uganda-field-before.png",
+          "caption": "Before: the original dirt field"
+        },
+        {
+          "id": "uganda-field-grading",
+          "type": "image",
+          "src": "media/uganda-field-grading.webp",
+          "caption": "Grading the site for the new complex"
+        },
+        {
+          "id": "uganda-field-finished",
+          "type": "image",
+          "src": "media/uganda-field-finished.webp",
+          "caption": "After: the finished court, goals and new grass"
+        },
+        {
+          "id": "landmark-mubende",
+          "type": "image",
+          "src": "media/landmarks/mubende.jpg",
+          "caption": "Mubende, Uganda",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mubende2007.JPG"
+        }
+      ],
+      "voyage": {
+        "landmark": {
+          "kind": "field",
+          "label": "The five-sport complex, Mubende"
+        },
+        "sky": "#f4a259",
+        "bridge": "Seeing that I could manage the construction of a sports complex made me curious about what else I could do, which led me to manage a new-to-market Medicaid billing platform at Annkissam in Boston.",
+        "funFact": "In Luganda, amazzi (double z) means water, but amazi (single z) means poop. So when you're thirsty, hold that z!"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "label": "Technical Skills",
+      "items": [
+        "Python",
+        "PydanticAI",
+        "MCP",
+        "Claude API",
+        "OpenAI API",
+        "Prompt Engineering",
+        "TypeScript",
+        "REST APIs",
+        "SQL",
+        "Git",
+        "Power BI",
+        "Excel (VBA)",
+        "PowerPoint",
+        "Outlook"
+      ]
+    },
+    {
+      "label": "Languages",
+      "items": [
+        "Spanish",
+        "Luganda",
+        "Hindi"
+      ]
+    },
+    {
+      "label": "Further Interests",
+      "items": [
+        "Running",
+        "Latin Dance",
+        "Language Learning"
+      ]
+    }
+  ],
+  "philosophy": [],
+  "home": {
+    "statement": "Advancing community development through",
+    "focusAreas": [
+      "education",
+      "housing",
+      "energy",
+      "parks & recreation",
+      "workforce development"
+    ],
+    "intro": "I believe there are unlimited ways to impact community development. Come see what I've learned from communities across the world.",
+    "about": [
+      "I'm an MBA candidate at the Yale School of Management with a physics degree from the College of the Holy Cross. My work keeps coming back to one thing: helping communities get stronger, whether through a classroom, a recreation complex, the electric grid or a state workforce system.",
+      "I served as a Peace Corps volunteer in Mubende, Uganda, managed developers building Medicaid billing software at Annkissam in Boston, and taught Algebra II with Teach For America in New Orleans. After completing Flatiron School's data science bootcamp, I built grid analytics at Entergy. Today I support Governor Lamont's workforce team at Connecticut's Office of Workforce Strategy while studying at Yale."
+    ],
+    "showcase": [
+      {
+        "id": "ai-applications",
+        "skill": "Developing AI Applications",
+        "project": "Wedding Town",
+        "description": "An interactive website world, built with AI."
+      },
+      {
+        "id": "grants-construction",
+        "skill": "Managing Grants & Construction",
+        "project": "Peace Corps · Mubende, Uganda",
+        "description": "Secured a $10,000 federal grant and partnered with local leaders on a 12-month build of a 5-sport complex, doubling recreation access for a rural community.",
+        "entryId": "peace-corps-educator-grant-coordinator",
+        "image": "media/uganda-field-finished.webp",
+        "imageAlt": "The finished sports complex in Mubende, Uganda"
+      },
+      {
+        "id": "complex-ideas",
+        "skill": "Breaking Down Complex Ideas",
+        "project": "Teach For America · New Orleans",
+        "description": "Redesigned Algebra II instruction in an under-resourced high school, raising content mastery by 65% and earning a finalist spot for Louisiana New Teacher of the Year.",
+        "entryId": "teach-for-america-algebra-ii-teacher-content-lea"
+      },
+      {
+        "id": "automation-systems",
+        "skill": "Building Automation Systems",
+        "project": "Entergy · New Orleans",
+        "description": "Built an automated tracker for 5,000 smart reclosers that made the business case for 1,000 more, forecasting 373,000+ customer interruptions avoided each year.",
+        "entryId": "entergy-data-analyst"
+      },
+      {
+        "id": "data-decisions",
+        "skill": "Turning Data into Decisions",
+        "project": "CT Office of Workforce Strategy",
+        "description": "Built Power BI dashboards tracking outcomes across 15+ statewide organizations, giving clear visibility to guide $70M+ in grant funding.",
+        "entryId": "office-of-workforce-strategy-ct-government-execu"
+      }
+    ],
+    "portrait": "media/headshot.jpg"
+  },
+  "book": {
+    "subtitle": "Where I've been,\nWhat I've learned,\n&\nWhere I hope to go",
+    "photo": "media/headshot.jpg",
+    "about": {
+      "title": "About Me",
+      "text": "Hi, I'm Bobby! I'm an MBA candidate at the Yale School of Management with a physics degree from the College of the Holy Cross.\n\nI've taught Algebra II in New Orleans, built a sports complex with a community in Uganda, analyzed the electric grid at Entergy and supported Connecticut's workforce strategy. This book walks through each of those stops and what I took from them.",
+      "passion": "Helping communities get stronger. Whether it's a classroom, a recreation field, the power grid or a state workforce system, I'm happiest when the work leaves a place better off, and keeps going after I leave.",
+      "focus": "Renewable energy policy: using data, AI and technology to find the policies that work, and to make them work at scale.",
+      "focusTags": [
+        "Renewable energy",
+        "Policy design",
+        "Data & AI"
+      ]
+    },
+    "nextSteps": {
+      "title": "Next Steps on the Journey",
+      "text": "After Yale SOM, I want to work in renewable energy policy. The choices being made right now about clean power will shape the grid, the jobs and the communities that come next, and I want to help get them right.\n\nEvery stop so far has pointed here: teaching with data in New Orleans, grid analytics at Entergy, and workforce policy for Connecticut. The thread through all of it is using evidence, and the best tools available, to help people make better decisions that actually get carried out.",
+      "goals": [
+        "Use data, AI and modern tech to study which clean energy policies work, for whom, and why",
+        "Find the policies that can scale, from a pilot in one town to programs across a state or the country",
+        "Design for implementation from day one, with the agencies, utilities and communities who carry policies out",
+        "Make the trade-offs clear, so decision-makers can see the costs, the benefits and how fast a program can grow"
+      ],
+      "closing": "If you're working on any of this, I'd love to compare notes."
+    }
+  },
+  "projectsLabel": "AI Projects",
+  "projects": [
+    {
+      "title": "Multi-agent AI team",
+      "description": "Built a 5-agent AI team in Python with PydanticAI, coordinated through an 18-tool MCP server",
+      "tools": [
+        "Python",
+        "PydanticAI",
+        "MCP"
+      ]
+    },
+    {
+      "title": "AI guide for this website",
+      "description": "Built and deployed a Claude-powered Q&A agent on Cloudflare Workers that answers only from a structured knowledge base, with guardrails for staying on topic, prompt caching and per-call cost tracking",
+      "tools": [
+        "TypeScript",
+        "Claude API",
+        "Cloudflare Workers"
+      ]
+    }
+  ]
+}
