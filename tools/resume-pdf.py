@@ -1,7 +1,7 @@
 """Build Bobby's one-page PDF résumé's HTML from profile.json (résumé bullets only, never site-only text or the phone).
 
 Usage (from the repo root):
-  python3 tools/resume-pdf.py profiles/bobby-daly/profile.json /tmp/resume.html 10.75
+  python3 tools/resume-pdf.py profiles/bobby-daly/profile.json /tmp/resume.html 10.6
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
       --print-to-pdf=profiles/bobby-daly/media/Daly_Resume.pdf "file:///tmp/resume.html"
 Lower the last number (font size in pt) if it spills onto a second page.
@@ -53,7 +53,8 @@ hc = entry("College of the Holy Cross", "COLLEGE OF THE HOLY CROSS", "", "Bachel
 
 proj_items = []
 for p in d.get("projects", []):
-    proj_items.append(f"<li><b>{esc(p['title'])}:</b> {esc(p['description'])}</li>")
+    title = f"<a href=\"{esc(p['url'])}\">{esc(p['title'])}</a>" if p.get("url") else esc(p["title"])
+    proj_items.append(f"<li><b>{title}:</b> {esc(p['description'])}</li>")
 fl = E["Flatiron School"]
 fl_links = {p["title"]: p["url"] for p in fl.get("voyage", {}).get("projects", [])}
 proj_items.append(

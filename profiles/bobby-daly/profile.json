@@ -903,6 +903,12 @@
         "Claude API",
         "Cloudflare Workers"
       ]
+    },
+    {
+      "title": "Wedding Town",
+      "description": "Built an interactive wedding-planning website world with AI",
+      "tools": [],
+      "url": "https://meghna-bobby-wedding.onrender.com"
     }
   ]
 }
