@@ -101,9 +101,9 @@ export default function DoorsView() {
           <p className="door-caption">
             If you want to read another resume like usual, go here.
           </p>
-          <span className="door-sign door-sign-plain" aria-hidden>
+          <button type="button" className="door-sign door-sign-plain" onClick={() => enter("pdf")} aria-label="Résumé: read the résumé">
             Résumé
-          </span>
+          </button>
           <button
             type="button"
             className={`door door-plain ${opening === "pdf" ? "open" : ""}`}
@@ -123,9 +123,9 @@ export default function DoorsView() {
           <p className="door-caption">
             If you want to see the stories behind the resume, go here.
           </p>
-          <span className="door-sign door-sign-future" aria-hidden>
+          <button type="button" className="door-sign door-sign-future" onClick={() => enter("museum")} aria-label="Story: see the stories behind the résumé">
             Story
-          </span>
+          </button>
           <button
             type="button"
             className={`door door-future ${opening === "museum" ? "open" : ""}`}
