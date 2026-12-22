@@ -14,10 +14,10 @@ Each stop is built from three parts: **"This is {name}."**, then the **tidbit** 
 
 ## Stop 1: College of the Holy Cross
 
-> This is College of the Holy Cross. Before my new feedback circuit, just walking into the lab could knock the laser off its frequency. After it, the laser held steady straight through a blaring fire alarm. Breaking problems into pieces got me curious about how other places solve them, so I spent a year studying abroad in Galway, Ireland.
+> This is College of the Holy Cross. Breaking problems into pieces got me curious about how other places solve them, so I spent a year studying abroad in Galway, Ireland.
 
 - **Lead-in:** (none)
-- **Tidbit:** Before my new feedback circuit, just walking into the lab could knock the laser off its frequency. After it, the laser held steady straight through a blaring fire alarm.
+- **Tidbit:** (none)
 - **Bridge:** Breaking problems into pieces got me curious about how other places solve them, so I spent a year studying abroad in Galway, Ireland.
 
 ## Stop 2: National University of Ireland, Galway
